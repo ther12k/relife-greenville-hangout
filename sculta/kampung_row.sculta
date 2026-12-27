@@ -1,0 +1,25 @@
+# Three village houses on one side of a 4 m road with open ends at X +/-10.5.
+# The road and verge are flat placement guides. Metres, Z up, fronts face -Y.
+def roof(w,d,z,h) = extrude2d([(-w/2,z),(w/2,z),(0,z+h)],0,d) | rot(90,0,0) | move(0,d/2,0)
+def glass(p) = p | mat("shaded_glazing", color=(0.075,0.10,0.095), roughness=0.54)
+def wood(p) = p | mat("painted_timber", color=(0.25,0.15,0.10), roughness=0.82)
+def solid(w,d,h,x,y) = box(w,d,h,z0=0.17) | move(x,y,0)
+
+village_road = box(21,4,0.09,z0=0) | move(0,-4.15,0) | mat("village_road", color=(0.35,0.35,0.32), roughness=0.93)
+verge = box(21,10.0,0.14,z0=0) | move(0,2.85,0) | mat("packed_verge", color=(0.43,0.39,0.26), roughness=0.96)
+aprons = box(2.7,2.04,0.04,z0=0.13,at=[(-6.65,-1.10,0),(0,-1.10,0),(6.70,-1.10,0)]) | mat("worn_concrete", color=(0.51,0.49,0.42), roughness=0.95)
+
+walls_a = solid(5.45,5.15,2.57,-6.65,2.56) | mat("cream_plaster", color=(0.79,0.71,0.53), roughness=0.87)
+roof_a = roof(6.12,5.80,2.71,1.60) | move(-6.65,2.56,0) | mat("fired_clay", color=(0.48,0.19,0.11), roughness=0.90)
+walls_b = solid(5.21,5.58,2.42,0,2.80) | mat("sage_plaster", color=(0.50,0.58,0.39), roughness=0.88)
+roof_b = roof(5.90,6.18,2.56,1.38) | move(0,2.80,0) | mat("weathered_clay", color=(0.34,0.16,0.11), roughness=0.94)
+walls_c = solid(5.62,5.06,2.68,6.70,2.51) | mat("warm_grey_plaster", color=(0.64,0.63,0.57), roughness=0.90)
+roof_c = roof(6.24,5.78,2.82,1.51) | move(6.70,2.51,0) | mat("fired_clay", color=(0.48,0.19,0.11), roughness=0.90)
+
+doors = wood(box(0.82,0.12,1.99,z0=0.17,at=[(-6.55,-0.06,0),(-0.64,-0.06,0),(6.17,-0.06,0)]))
+windows = glass(box(1.08,0.10,0.90,at=[(-8.12,-0.071,1.50),(-5.02,-0.071,1.50),(1.25,-0.065,1.47),(7.94,-0.078,1.44)]))
+canopies = box(3.25,1.19,0.10,at=[(-6.64,-0.69,2.25),(0,-0.69,2.22),(6.70,-0.69,2.34)]) | mat("charcoal_awning", color=(0.22,0.23,0.22), roughness=0.76)
+def porch_posts(h,x1,x2) = wood(box(0.095,0.095,h,z0=0.16,at=[(x1,-1.19,0),(x2,-1.19,0)]))
+porch_posts_a = porch_posts(2.07,-8.10,-5.18)
+porch_posts_b = porch_posts(2.04,-1.45,1.45)
+porch_posts_c = porch_posts(2.16,5.24,8.17)

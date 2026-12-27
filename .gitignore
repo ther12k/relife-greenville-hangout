@@ -1,0 +1,5 @@
+*.log
+codex-*-last.txt
+blender-pipeline/chrome-profile/
+references/*.jpg
+__pycache__/

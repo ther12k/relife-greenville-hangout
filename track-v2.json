@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 2,
+  "name": "Relife Greenville central-green loop",
+  "designStatus": "geographic-reference-for-scene-rebuild",
+  "runtimeCompatible": false,
+  "sources": {
+    "roads": {
+      "name": "OpenStreetMap contributors via Overpass and OSM map API",
+      "license": "ODbL-1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "overpassBaseTimestampUtc": "2026-12-27T13:09:02Z"
+    },
+    "crossCheck": "Google Maps road and satellite views, 2026-12-27",
+    "elevation": {
+      "glo90": "https://open-meteo.com/en/docs/elevation-api",
+      "glo30": "https://registry.opendata.aws/copernicus-dem/",
+      "verticalDatum": "EGM2008",
+      "type": "digital surface model"
+    }
+  },
+  "coordinates": {
+    "geographicOrder": [
+      "latitude",
+      "longitude"
+    ],
+    "geographicDatum": "WGS84",
+    "localPointOrder": [
+      "x",
+      "z"
+    ],
+    "units": "m",
+    "originName": "West junction of central-green loop",
+    "originWgs84": [
+      -6.3767609,
+      107.0064036
+    ],
+    "xPositive": "east",
+    "zPositive": "south",
+    "metersPerDegree": {
+      "longitude": 110630,
+      "latitude": 110588
+    },
+    "elevationUsage": "Use DEM samples for terrain context. Assign roadway Y after fitting the scene grade."
+  },
+  "route": {
+    "closed": true,
+    "direction": "clockwise",
+    "directionStatus": "Suggested preview route. Access, current traffic rules and riding conditions require local confirmation.",
+    "horizontalLengthM": 516.01,
+    "osmWayIdsInOrder": [
+      696080008,
+      562949982,
+      563202138,
+      781964798,
+      1096453582,
+      562949977,
+      950278164
+    ],
+    "waypoints": [
+      {
+        "osmNodeId": 4794772938,
+        "wgs84": [
+          -6.3767609,
+          107.0064036
+        ],
+        "localXZ": [
+          0.0,
+          0.0
+        ],
+        "distanceM": 0
+      },
+      {
+        "osmNodeId": 6531364095,
+        "wgs84": [
+          -6.3766993,
+          107.0065302
+        ],
+        "localXZ": [
+          14.006,
+          -6.812
+        ],
+        "distanceM": 15.57
+      },
+      {
+        "osmNodeId": 6531364094,
+        "wgs84": [
+          -6.376586,
+          107.0067528
+        ],
+        "localXZ": [
+          38.632,
+          -19.342
+        ],
+        "distanceM": 43.21
+      },
+      {
+        "osmNodeId": 4794772937,
+        "wgs84": [
+          -6.3764416,
+          107.006966
+        ],
+        "localXZ": [
+          62.218,
+          -35.311
+        ],
+        "distanceM": 71.69
+      },
+      {
+        "osmNodeId": 6531364093,
+        "wgs84": [
+          -6.3763195,
+          107.0071122
+        ],
+        "localXZ": [
+          78.392,
+          -48.814
+        ],
+        "distanceM": 92.76
+      },
+      {
+        "osmNodeId": 4794772936,
+        "wgs84": [
+          -6.376199,
+          107.007245
+        ],
+        "localXZ": [
+          93.084,
+          -62.139
+        ],
+        "distanceM": 112.59
+      },
+      {
+        "osmNodeId": 6531364145,
+        "wgs84": [
+          -6.3760476,
+          107.007371
+        ],
+        "localXZ": [
+          107.023,
+          -78.882
+        ],
+        "distanceM": 134.38
+      },
+      {
+        "osmNodeId": 4794772935,
+        "wgs84": [
+          -6.3759751,
+          107.0074381
+        ],
+        "localXZ": [
+          114.447,
+          -86.9
+        ],
+        "distanceM": 145.31
+      },
+      {
+        "osmNodeId": 5428134840,
+        "wgs84": [
+          -6.3759396,
+          107.0075185
+        ],
+        "localXZ": [
+          123.341,
+          -90.826
+        ],
+        "distanceM": 155.03
+      },
+      {
+        "osmNodeId": 4794772934,
+        "wgs84": [
+          -6.3759271,
+          107.0076071
+        ],
+        "localXZ": [
+          133.143,
+          -92.208
+        ],
+        "distanceM": 164.93
+      },
+      {
+        "osmNodeId": 4794772922,
+        "wgs84": [
+          -6.3759316,
+          107.0076862
+        ],
+        "localXZ": [
+          141.894,
+          -91.711
+        ],
+        "distanceM": 173.69
+      },
+      {
+        "osmNodeId": 5426067648,
+        "wgs84": [
+          -6.3759663,
+          107.0077586
+        ],
+        "localXZ": [
+          149.904,
+          -87.873
+        ],
+        "distanceM": 182.57
+      },
+      {
+        "osmNodeId": 6531364144,
+        "wgs84": [
+          -6.3760102,
+          107.0078042
+        ],
+        "localXZ": [
+          154.948,
+          -83.018
+        ],
+        "distanceM": 189.57
+      },
+      {
+        "osmNodeId": 5426067646,
+        "wgs84": [
+          -6.3760729,
+          107.0078431
+        ],
+        "localXZ": [
+          159.252,
+          -76.085
+        ],
+        "distanceM": 197.74
+      },
+      {
+        "osmNodeId": 7300858018,
+        "wgs84": [
+          -6.3761328,
+          107.0078505
+        ],
+        "localXZ": [
+          160.071,
+          -69.46
+        ],
+        "distanceM": 204.41
+      },
+      {
+        "osmNodeId": 7300858017,
+        "wgs84": [
+          -6.3761955,
+          107.0078472
+        ],
+        "localXZ": [
+          159.705,
+          -62.526
+        ],
+        "distanceM": 211.35
+      },
+      {
+        "osmNodeId": 10108439723,
+        "wgs84": [
+          -6.3762621,
+          107.007829
+        ],
+        "localXZ": [
+          157.692,
+          -55.161
+        ],
+        "distanceM": 218.99
+      },
+      {
+        "osmNodeId": 10108439724,
+        "wgs84": [
+          -6.3763222,
+          107.007794
+        ],
+        "localXZ": [
+          153.82,
+          -48.515
+        ],
+        "distanceM": 226.68
+      },
+      {
+        "osmNodeId": 6531364142,
+        "wgs84": [
+          -6.3764181,
+          107.0077358
+        ],
+        "localXZ": [
+          147.381,
+          -37.91
+        ],
+        "distanceM": 239.09
+      },
+      {
+        "osmNodeId": 5428134830,
+        "wgs84": [
+          -6.3765467,
+          107.0076547
+        ],
+        "localXZ": [
+          138.409,
+          -23.688
+        ],
+        "distanceM": 255.9
+      },
+      {
+        "osmNodeId": 5428134829,
+        "wgs84": [
+          -6.3766146,
+          107.007615
+        ],
+        "localXZ": [
+          134.017,
+          -16.179
+        ],
+        "distanceM": 264.6
+      },
+      {
+        "osmNodeId": 7300858019,
+        "wgs84": [
+          -6.3766787,
+          107.007588
+        ],
+        "localXZ": [
+          131.03,
+          -9.09
+        ],
+        "distanceM": 272.29
+      },
+      {
+        "osmNodeId": 7300858020,
+        "wgs84": [
+          -6.3767443,
+          107.0075514
+        ],
+        "localXZ": [
+          126.981,
+          -1.836
+        ],
+        "distanceM": 280.6
+      },
+      {
+        "osmNodeId": 7300858021,
+        "wgs84": [
+          -6.3768676,
+          107.0074917
+        ],
+        "localXZ": [
+          120.377,
+          11.8
+        ],
+        "distanceM": 295.75
+      },
+      {
+        "osmNodeId": 7300858022,
+        "wgs84": [
+          -6.3770091,
+          107.0074387
+        ],
+        "localXZ": [
+          114.513,
+          27.448
+        ],
+        "distanceM": 312.46
+      },
+      {
+        "osmNodeId": 7300858023,
+        "wgs84": [
+          -6.3771472,
+          107.0074045
+        ],
+        "localXZ": [
+          110.73,
+          42.72
+        ],
+        "distanceM": 328.2
+      },
+      {
+        "osmNodeId": 7300858024,
+        "wgs84": [
+          -6.3772871,
+          107.0073711
+        ],
+        "localXZ": [
+          107.035,
+          58.191
+        ],
+        "distanceM": 344.1
+      },
+      {
+        "osmNodeId": 7300858025,
+        "wgs84": [
+          -6.377397,
+          107.0073355
+        ],
+        "localXZ": [
+          103.096,
+          70.345
+        ],
+        "distanceM": 356.88
+      },
+      {
+        "osmNodeId": 7300858026,
+        "wgs84": [
+          -6.3774929,
+          107.0072644
+        ],
+        "localXZ": [
+          95.23,
+          80.95
+        ],
+        "distanceM": 370.08
+      },
+      {
+        "osmNodeId": 7300858027,
+        "wgs84": [
+          -6.3775376,
+          107.0071927
+        ],
+        "localXZ": [
+          87.298,
+          85.894
+        ],
+        "distanceM": 379.43
+      },
+      {
+        "osmNodeId": 7300858028,
+        "wgs84": [
+          -6.3775443,
+          107.0071243
+        ],
+        "localXZ": [
+          79.731,
+          86.635
+        ],
+        "distanceM": 387.03
+      },
+      {
+        "osmNodeId": 7300858029,
+        "wgs84": [
+          -6.3775323,
+          107.0070257
+        ],
+        "localXZ": [
+          68.823,
+          85.308
+        ],
+        "distanceM": 398.02
+      },
+      {
+        "osmNodeId": 7300858030,
+        "wgs84": [
+          -6.3774864,
+          107.006901
+        ],
+        "localXZ": [
+          55.027,
+          80.232
+        ],
+        "distanceM": 412.72
+      },
+      {
+        "osmNodeId": 7300858031,
+        "wgs84": [
+          -6.3774089,
+          107.0068078
+        ],
+        "localXZ": [
+          44.717,
+          71.661
+        ],
+        "distanceM": 426.13
+      },
+      {
+        "osmNodeId": 10040940167,
+        "wgs84": [
+          -6.3773188,
+          107.0067061
+        ],
+        "localXZ": [
+          33.466,
+          61.697
+        ],
+        "distanceM": 441.16
+      },
+      {
+        "osmNodeId": 10040940168,
+        "wgs84": [
+          -6.3772214,
+          107.0066057
+        ],
+        "localXZ": [
+          22.358,
+          50.926
+        ],
+        "distanceM": 456.63
+      },
+      {
+        "osmNodeId": 10040940169,
+        "wgs84": [
+          -6.3771378,
+          107.0065216
+        ],
+        "localXZ": [
+          13.054,
+          41.681
+        ],
+        "distanceM": 469.75
+      },
+      {
+        "osmNodeId": 10040940170,
+        "wgs84": [
+          -6.377052,
+          107.0064679
+        ],
+        "localXZ": [
+          7.114,
+          32.192
+        ],
+        "distanceM": 480.94
+      },
+      {
+        "osmNodeId": 5426067475,
+        "wgs84": [
+          -6.3769945,
+          107.0064216
+        ],
+        "localXZ": [
+          1.991,
+          25.833
+        ],
+        "distanceM": 489.11
+      },
+      {
+        "osmNodeId": 5428134849,
+        "wgs84": [
+          -6.376941,
+          107.0064023
+        ],
+        "localXZ": [
+          -0.144,
+          19.917
+        ],
+        "distanceM": 495.4
+      },
+      {
+        "osmNodeId": 6722977198,
+        "wgs84": [
+          -6.3768812,
+          107.00638
+        ],
+        "localXZ": [
+          -2.611,
+          13.304
+        ],
+        "distanceM": 502.46
+      },
+      {
+        "osmNodeId": 4794772938,
+        "wgs84": [
+          -6.3767609,
+          107.0064036
+        ],
+        "localXZ": [
+          0.0,
+          0.0
+        ],
+        "distanceM": 516.01
+      }
+    ],
+    "anchors": [
+      {
+        "label": "A",
+        "name": "West junction / start",
+        "waypointIndex": 0,
+        "distanceM": 0
+      },
+      {
+        "label": "B",
+        "name": "North bend",
+        "waypointIndex": 10,
+        "distanceM": 173.69
+      },
+      {
+        "label": "C",
+        "name": "Southwest fork",
+        "waypointIndex": 33,
+        "distanceM": 426.13
+      },
+      {
+        "label": "D",
+        "name": "Return tie-in",
+        "waypointIndex": 40,
+        "distanceM": 502.46
+      },
+      {
+        "label": "E",
+        "name": "West junction / finish",
+        "waypointIndex": 41,
+        "distanceM": 516.01
+      }
+    ],
+    "terrainSamples": [
+      {
+        "distanceM": 0,
+        "wgs84": [
+          -6.3767609,
+          107.0064036
+        ],
+        "glo90ElevationM": 54.0,
+        "glo30ElevationM": 54.1
+      },
+      {
+        "distanceM": 90,
+        "wgs84": [
+          -6.3763355,
+          107.0070931
+        ],
+        "glo90ElevationM": 60.0,
+        "glo30ElevationM": 58.3
+      },
+      {
+        "distanceM": 180,
+        "wgs84": [
+          -6.3759562,
+          107.0077376
+        ],
+        "glo90ElevationM": 55.0,
+        "glo30ElevationM": 54.4
+      },
+      {
+        "distanceM": 270,
+        "wgs84": [
+          -6.3766596,
+          107.0075961
+        ],
+        "glo90ElevationM": 55.0,
+        "glo30ElevationM": 57.3
+      },
+      {
+        "distanceM": 360,
+        "wgs84": [
+          -6.3774197,
+          107.0073187
+        ],
+        "glo90ElevationM": 56.0,
+        "glo30ElevationM": 58.2
+      },
+      {
+        "distanceM": 450,
+        "wgs84": [
+          -6.3772631,
+          107.0066487
+        ],
+        "glo90ElevationM": 54.0,
+        "glo30ElevationM": 59.4
+      },
+      {
+        "distanceM": 516.01,
+        "wgs84": [
+          -6.3767609,
+          107.0064036
+        ],
+        "glo90ElevationM": 54.0,
+        "glo30ElevationM": 54.1
+      }
+    ]
+  }
+}

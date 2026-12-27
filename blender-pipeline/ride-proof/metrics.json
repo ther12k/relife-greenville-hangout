@@ -1,0 +1,607 @@
+{
+  "chrome": "159.0.8154.112",
+  "desktop": {
+    "frames": {
+      "spawn": {
+        "calls": 194,
+        "tris": 296417,
+        "reflection": {
+          "calls": 192,
+          "tris": 296307
+        },
+        "view": 0,
+        "trees": 23,
+        "frame": 1,
+        "camera": [
+          -1.9225241019063055,
+          1.71,
+          27.147564159655072
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.85,
+            0,
+            23
+          ],
+          "heading": 0,
+          "distance": 0,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "submitMs": 14357,
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 83,
+        "deviation": 58,
+        "clippedPct": 0,
+        "sha256": "2871f79e5e27fee17ab96fb3f2f4d1115fd0ffe3bd9cbe6a92e8ac7d94f082a8"
+      },
+      "lake": {
+        "calls": 124,
+        "tris": 230987,
+        "reflection": {
+          "calls": 122,
+          "tris": 254849
+        },
+        "view": 1,
+        "trees": 23,
+        "frame": 3,
+        "camera": [
+          -7.038161338673024,
+          1.71,
+          11.673471548322139
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.85,
+            0,
+            10.951111111113278
+          ],
+          "heading": 0,
+          "distance": 12.048888888886722,
+          "speed": 6,
+          "limit": 6,
+          "zone": "lake",
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 110,
+        "deviation": 69,
+        "clippedPct": 0,
+        "changedPct": 86.06,
+        "sha256": "f07382c0ba74b434ef2382566fbe240afba113543a648e854b79aa9c4fe6bdc3"
+      },
+      "gate": {
+        "calls": 182,
+        "tris": 292247,
+        "reflection": {
+          "calls": 176,
+          "tris": 290281
+        },
+        "view": 2,
+        "trees": 23,
+        "frame": 5,
+        "camera": [
+          -3.631247444155976,
+          1.71,
+          10.017869209318714
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.85,
+            0,
+            4.8486666666697715
+          ],
+          "heading": 0,
+          "distance": 18.15133333333023,
+          "speed": 6,
+          "limit": 6,
+          "zone": "gate",
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 99,
+        "deviation": 57,
+        "clippedPct": 0,
+        "changedPct": 96.79,
+        "sha256": "0e32ca59bacd919317a4ac65cf033f4a0b71124c95390ff1eebd7deb9b0cdb92"
+      },
+      "warung": {
+        "calls": 132,
+        "tris": 256861,
+        "reflection": {
+          "calls": 126,
+          "tris": 255127
+        },
+        "view": 3,
+        "trees": 23,
+        "frame": 8,
+        "camera": [
+          -6.208840974983064,
+          1.71,
+          -6.557302917469798
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.85,
+            0,
+            -6.017999999996107
+          ],
+          "heading": 0,
+          "distance": 29.017999999996107,
+          "speed": 6,
+          "limit": 6,
+          "zone": "warung",
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 78,
+        "deviation": 62,
+        "clippedPct": 0,
+        "changedPct": 99.44,
+        "sha256": "8454d082eaf8036af87f9b85082668241f2bd02574103fb26df92c7bb868f18a"
+      },
+      "north-bend": {
+        "calls": 33,
+        "tris": 144812,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "view": 4,
+        "trees": 23,
+        "frame": 12,
+        "camera": [
+          -0.9526657155029823,
+          1.71,
+          -42.11999072152096
+        ],
+        "ride": {
+          "vehicle": "bicycle",
+          "bicycleAvailable": true,
+          "position": [
+            -3.3633680473190175,
+            0,
+            -45.620135613861386
+          ],
+          "heading": -0.38313130444451515,
+          "distance": 68.68665842986826,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 93,
+        "deviation": 69,
+        "clippedPct": 0,
+        "changedPct": 84.34,
+        "sha256": "741921e22490818893c88e38ff1a4f81d3fea03d2fff196b0a631f78479fc17e"
+      },
+      "return": {
+        "calls": 152,
+        "tris": 240947,
+        "reflection": {
+          "calls": 149,
+          "tris": 240845
+        },
+        "view": 4,
+        "trees": 23,
+        "frame": 13,
+        "camera": [
+          -33.9274758980937,
+          1.71,
+          -43.26402643920372
+        ],
+        "ride": {
+          "vehicle": "bicycle",
+          "bicycleAvailable": true,
+          "position": [
+            -33,
+            0,
+            -39.11646227954864
+          ],
+          "heading": 3.141592653589793,
+          "distance": 108.01999176319265,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 100,
+        "deviation": 54,
+        "clippedPct": 0,
+        "changedPct": 94.58,
+        "sha256": "c9b7f19075044e6d2fe59a61e7099a57f39a6ceb35954ff5f1590b4fddeb9eaf"
+      },
+      "south-bend": {
+        "calls": 73,
+        "tris": 189849,
+        "reflection": {
+          "calls": 73,
+          "tris": 193363
+        },
+        "view": 4,
+        "trees": 23,
+        "frame": 14,
+        "camera": [
+          -15.423920127262491,
+          1.71,
+          36.9274758980937
+        ],
+        "ride": {
+          "vehicle": "bicycle",
+          "bicycleAvailable": true,
+          "position": [
+            -11.276355967607417,
+            0,
+            36
+          ],
+          "heading": 1.5707963267948966,
+          "distance": 201.85332509650465,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 112,
+        "deviation": 69,
+        "clippedPct": 0,
+        "changedPct": 93.69,
+        "sha256": "68e09fcbde3eca3d4e08f41eec2bf6ca7300bfb0652f2a42d35d47db0a7d7bb1"
+      },
+      "warung-approach": {
+        "calls": 141,
+        "tris": 262341,
+        "reflection": {
+          "calls": 138,
+          "tris": 262239
+        },
+        "view": 5,
+        "trees": 23,
+        "frame": 19,
+        "camera": [
+          0.06660059705984356,
+          1.71,
+          11.521862680860474
+        ],
+        "ride": {
+          "vehicle": "bicycle",
+          "bicycleAvailable": true,
+          "position": [
+            3.224225480035342,
+            0,
+            8.115007694701378
+          ],
+          "heading": 0.38745,
+          "distance": 14.884992305298624,
+          "speed": 6,
+          "limit": 6,
+          "zone": "lake",
+          "guided": false,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 102,
+        "deviation": 64,
+        "clippedPct": 0,
+        "changedPct": 98.49,
+        "sha256": "0d312377ea03bc598867e7cf59df5e88087a67e1792e6bc8399b0bd408d9d277"
+      }
+    },
+    "audit": {
+      "lengthM": 220.2729080854827,
+      "edgeSamples": 884,
+      "sidewalkSamples": 24,
+      "ties": [
+        {
+          "start": -50.871529847599675,
+          "end": -46.08916664955515,
+          "full": true
+        },
+        {
+          "start": 32.08916664955515,
+          "end": 36.871529847599675,
+          "full": true
+        }
+      ],
+      "ribbonTriangles": 602,
+      "collisions": [
+        "kiosk",
+        "lake",
+        "building",
+        "building",
+        "building",
+        "parked scooter"
+      ],
+      "maxKmh": 15,
+      "peaks": {
+        "lake": 6,
+        "gate": 6,
+        "warung": 6,
+        "masjid": 6
+      },
+      "secondsAtMaxInput": 65.71666666666667,
+      "issues": []
+    },
+    "throughGate": {
+      "vehicle": "motorbike",
+      "bicycleAvailable": true,
+      "position": [
+        -2.85,
+        0,
+        -0.01799999999747115
+      ],
+      "heading": 0,
+      "distance": 23.01799999999747,
+      "speed": 6,
+      "limit": 6,
+      "zone": "gate",
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "wrapped": {
+      "vehicle": "bicycle",
+      "bicycleAvailable": true,
+      "position": [
+        -2.85,
+        0,
+        22.752916322315627
+      ],
+      "heading": 0,
+      "distance": 0.24708367768437256,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "blocked": {
+      "vehicle": "bicycle",
+      "bicycleAvailable": true,
+      "position": [
+        3.741042615485925,
+        0,
+        6.848538560535537
+      ],
+      "heading": 0.38745,
+      "distance": 16.15146143946447,
+      "speed": 0,
+      "limit": 15,
+      "zone": null,
+      "guided": false,
+      "blocked": "parked scooter",
+      "length": 220.2729080854827
+    },
+    "rejoined": {
+      "vehicle": "bicycle",
+      "bicycleAvailable": true,
+      "position": [
+        -2.85,
+        0,
+        6.8485385605355305
+      ],
+      "heading": 0,
+      "distance": 16.15146143946447,
+      "speed": 0,
+      "limit": 15,
+      "zone": null,
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "errors": []
+  },
+  "mobile": {
+    "frames": {
+      "mobile-spawn": {
+        "calls": 131,
+        "tris": 248615,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "view": 0,
+        "trees": 23,
+        "frame": 1,
+        "camera": [
+          -2.5335238115820826,
+          1.71,
+          26.15417227941164
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.85,
+            0,
+            23
+          ],
+          "heading": 0,
+          "distance": 0,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "guided": true,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "submitMs": 8086,
+        "size": [
+          780,
+          1688
+        ],
+        "mean": 86,
+        "deviation": 60,
+        "clippedPct": 0,
+        "sha256": "5f905fb018d5a66ba327b18322650bfb04171f060352c5ced6ad885ff54bd889"
+      },
+      "mobile-turn": {
+        "calls": 146,
+        "tris": 272837,
+        "reflection": {
+          "calls": 146,
+          "tris": 273087
+        },
+        "view": 0,
+        "trees": 23,
+        "frame": 3,
+        "camera": [
+          -3.535518432343665,
+          1.71,
+          22.423456464020777
+        ],
+        "ride": {
+          "vehicle": "motorbike",
+          "bicycleAvailable": true,
+          "position": [
+            -2.665566473565172,
+            0,
+            19.37515471789035
+          ],
+          "heading": 0.37800000000000017,
+          "distance": 3.6248452821096464,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "guided": false,
+          "blocked": null,
+          "length": 220.2729080854827
+        },
+        "size": [
+          780,
+          1688
+        ],
+        "mean": 94,
+        "deviation": 70,
+        "clippedPct": 0,
+        "changedPct": 85.8,
+        "sha256": "648ae12e244333feea18b6dab7b939825f256f1bb166235cb94901c7d42e848e"
+      }
+    },
+    "moving": {
+      "vehicle": "motorbike",
+      "bicycleAvailable": true,
+      "position": [
+        -2.85,
+        0,
+        20.28444444444449
+      ],
+      "heading": 0,
+      "distance": 2.715555555555511,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "braking": {
+      "vehicle": "motorbike",
+      "bicycleAvailable": true,
+      "position": [
+        -2.2411447140949106,
+        0,
+        18.306339406394404
+      ],
+      "heading": 0.37800000000000017,
+      "distance": 4.6936605936055855,
+      "speed": 4.799999999999986,
+      "limit": 15,
+      "zone": null,
+      "guided": false,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "afterReset": {
+      "vehicle": "bicycle",
+      "bicycleAvailable": true,
+      "position": [
+        -2.85,
+        0,
+        23
+      ],
+      "heading": 0,
+      "distance": 0,
+      "speed": 0,
+      "limit": 15,
+      "zone": null,
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "errors": []
+  },
+  "fallback": {
+    "after": {
+      "vehicle": "motorbike",
+      "bicycleAvailable": false,
+      "position": [
+        -2.85,
+        0,
+        21.932500000000033
+      ],
+      "heading": 0,
+      "distance": 1.067499999999967,
+      "speed": 7.559999999999996,
+      "limit": 15,
+      "zone": null,
+      "guided": true,
+      "blocked": null,
+      "length": 220.2729080854827
+    },
+    "errors": []
+  }
+}

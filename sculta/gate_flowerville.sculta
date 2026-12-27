@@ -1,0 +1,12 @@
+# Provisional Flowerville cluster marker. Metres, Z up, street facing -Y.
+def light(p) = p | mat("cream_concrete", color=(0.88,0.82,0.71), roughness=0.79)
+def base(p) = p | mat("grey_concrete", color=(0.38,0.37,0.34), roughness=0.89)
+
+islands = base(box(1.93,2.64,0.15,z0=0,at=[(-4.53,0,0),(4.53,0,0)]))
+piers = light(box(0.88,1.08,3.91,z0=0.15,at=[(-4.17,0,0),(4.17,0,0)]))
+overhead_beam = light(box(9.80,0.90,0.46,at=(0,0,4.27)))
+sign_panel = box(4.56,0.18,0.72,at=(0,-0.51,4.32)) | mat("olive_sign", color=(0.16,0.29,0.16), roughness=0.62)
+cluster_name = light(text3d("FLOWERVILLE",height=0.32,depth=0.028) | align(x,center,0) | rot(90,0,0) | align(y,center,-0.613) | align(z,center,4.32))
+pier_insets = box(0.32,0.08,2.63,at=[(-4.17,-0.55,1.89),(4.17,-0.55,1.89)]) | mat("terracotta", color=(0.49,0.22,0.13), roughness=0.84)
+planter_beds = box(0.60,1.67,0.35,z0=0.12,at=[(-5.11,0,0),(5.11,0,0)]) | mat("masonry", color=(0.48,0.39,0.28), roughness=0.92)
+planting = box(0.49,1.49,0.23,z0=0.43,at=[(-5.11,0,0),(5.11,0,0)]) | bevel(vertical,0.10,segs=2) | mat("hedge", color=(0.16,0.33,0.13), roughness=0.92)

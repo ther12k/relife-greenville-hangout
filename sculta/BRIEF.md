@@ -1,0 +1,1 @@
+Sculta-first blockout trial: gapura monument (no front gate), Lakesville/Flowerville cluster gates, kampung house row, estate house massing. Use npx sculta-3d eval --strict, GLB+PNG each, metrics vs Blender v2 equivalents, report sculta/REPORT.md. Factor materials ok for blockout. Do not touch preview/v2 assets. No deploy/spend/sudo.

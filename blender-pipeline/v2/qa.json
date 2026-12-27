@@ -1,0 +1,140 @@
+{
+  "monument": {
+    "vertices": 8636,
+    "triangles": 3704,
+    "materials": 8,
+    "images": 6,
+    "image_bytes": 555307,
+    "textured_materials": 2,
+    "size_xyz_m": [
+      12.1,
+      2.7156,
+      4.6
+    ],
+    "bytes": 862292,
+    "sha256": "17d66562b62f341802f1a06571f1536d3a47e798f2bffbecee34ec70bf2d86ec",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 579514,
+      "sha256": "1900de25668a5c4bd1d0b6688f4f67ba6b62af8b834f20002619251ebf77a473"
+    }
+  },
+  "gate_lakesville": {
+    "vertices": 4299,
+    "triangles": 2028,
+    "materials": 7,
+    "images": 9,
+    "image_bytes": 1555205,
+    "textured_materials": 4,
+    "size_xyz_m": [
+      12.45,
+      4.4554,
+      2.75
+    ],
+    "bytes": 1712880,
+    "sha256": "d616fa8528105a28905752b2c167a20c639cf33be888423cae57a89710a1c910",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 635157,
+      "sha256": "b49e01a564a8119bb11317746c20a53395cd5520c10890cc09775768545a4fcf"
+    }
+  },
+  "masjid": {
+    "vertices": 36174,
+    "triangles": 20596,
+    "materials": 8,
+    "images": 9,
+    "image_bytes": 1555205,
+    "textured_materials": 4,
+    "size_xyz_m": [
+      11.04,
+      8.43,
+      9.83
+    ],
+    "bytes": 2845272,
+    "sha256": "7d57c7ce08db456aa8be74c0193c87e6ae5284ad0ec137a50f9c997f69df8c58",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 718099,
+      "sha256": "9b748d9abc0c46d0b5c25b66e999f839e1e5aec75ff476ef7542ec0503099e61"
+    }
+  },
+  "house_old": {
+    "vertices": 4553,
+    "triangles": 2096,
+    "materials": 15,
+    "images": 18,
+    "image_bytes": 3073912,
+    "textured_materials": 8,
+    "size_xyz_m": [
+      7.2354,
+      4.451,
+      9.4459
+    ],
+    "bytes": 3247756,
+    "sha256": "e820a45783b6a34b4fb50962d89cb92aa5bc5a3c49521594554b0e5df9b4f95d",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 790568,
+      "sha256": "2b8b6767ae38eb2a16b90295fce515f4b9e178d177f86ee643ba5260bc406377"
+    }
+  },
+  "house_laguna": {
+    "vertices": 4088,
+    "triangles": 1796,
+    "materials": 12,
+    "images": 15,
+    "image_bytes": 2012642,
+    "textured_materials": 6,
+    "size_xyz_m": [
+      7.02,
+      5.7077,
+      9.23
+    ],
+    "bytes": 2167140,
+    "sha256": "2ab696714acfb914818459318d8fdd021d532d97f1a9774911294bc26f6315f0",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 648998,
+      "sha256": "c2efd31b898c82ffbd81bcdef091466623373d496b478393838048b5f6584a3c"
+    }
+  },
+  "cafe": {
+    "vertices": 11748,
+    "triangles": 7640,
+    "materials": 16,
+    "images": 9,
+    "image_bytes": 979374,
+    "textured_materials": 6,
+    "size_xyz_m": [
+      10.05,
+      3.655,
+      9.665
+    ],
+    "bytes": 1417740,
+    "sha256": "c709a0da6649faa1e3be7e58a93a7e7ae2482872f4d3efffe5e1db7489643368",
+    "png": {
+      "size_px": [
+        1020,
+        680
+      ],
+      "bytes": 666592,
+      "sha256": "7d8de3a79e9b1e8e24c7bdae1db6d4af0162b492f7f2b11298dfb78b0752b9dd"
+    }
+  }
+}

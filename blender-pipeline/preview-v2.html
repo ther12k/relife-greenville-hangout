@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Relife Greenville | Cileungsi</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"../hangout-astra/lib/three.module.min.js"}}</script>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; overflow:hidden; background:#d8e6ea; font:14px system-ui,sans-serif; color:#fff }
+  #scene { display:block; width:100%; height:100dvh; touch-action:none; cursor:grab }
+  #scene:active { cursor:grabbing }
+  progress, output { position:fixed; inset:0; margin:auto; accent-color:#15645a }
+  output { color:#202a27; max-width:320px; height:fit-content; background:white; padding:14px; z-index:2 }
+  [hidden] { display:none !important }
+  #hud { position:fixed; z-index:1; pointer-events:none; user-select:none;
+    inset:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right))
+        max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)) }
+  #meter, #hud button { background:#112826e8; box-shadow:0 3px 12px #0c191835;
+    border:1px solid #ffffff57; color:white }
+  #meter, #actions, .pad { position:absolute; display:flex; gap:8px; align-items:center }
+  #meter { padding:10px 14px; border-radius:8px; gap:12px; font-variant-numeric:tabular-nums }
+  #speed { font:bold 27px/1 system-ui; display:inline-block; min-width:1ch }
+  small { font-size:12px; font-weight:600 }
+  #place { width:118px; font-size:12px; font-weight:500; color:#d4f2e6; margin-top:2px }
+  #limit { background:white; color:#172623; border:4px solid #e44439; border-radius:50%;
+    width:42px; height:42px; text-align:center; font:bold 19px/34px system-ui }
+  #actions { right:0 }
+  button { display:grid; place-items:center; width:46px; height:46px; padding:0; border:0;
+    border-radius:50%; touch-action:none; pointer-events:auto; cursor:pointer; -webkit-tap-highlight-color:transparent }
+  button:focus-visible { outline:3px solid #ffc460; outline-offset:3px }
+  #hud button[aria-pressed=true], #hud #go { background:#096b57; border-color:#ccfbe4 }
+  #hud button:active, #hud button.active { color:#10231f; background:#ffc367 }
+  @media (hover:hover) { button:hover { filter:brightness(1.22) } }
+  svg { display:block; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+  .pad { bottom:0; gap:10px; display:none }
+  .pad:last-child { right:0 }
+  .pad button { width:60px; height:60px }
+  .pad svg { width:32px; height:32px }
+  #hud #map { position:absolute; bottom:0; width:156px; height:156px; border:3px solid #ffffffe0;
+    background:#b0cba5; box-shadow:0 4px 16px #1128265c }
+  #map canvas { border-radius:50%; width:100%; height:100%; pointer-events:none }
+  #map svg { position:absolute; right:0; bottom:2px; width:36px; height:36px; padding:8px;
+    background:#112826; border-radius:50%; border:1px solid #ffffff88 }
+  dialog { width:min(520px,94%); max-height:91dvh; background:#f7faf7; color:#16322e;
+    border:none; border-radius:8px; padding:0; box-shadow:0 10px 36px #10241d42 }
+  dialog::backdrop { background:#041c2166 }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px }
+  h2 { margin:0; font-size:19px }
+  #close { color:inherit; background:#e3ece6; width:44px; height:44px }
+  #plan { display:block; width:100%; max-height:37dvh; object-fit:contain; background:#b0cba5 }
+  #locations { display:grid; grid-template-columns:repeat(2,1fr); gap:0 12px; padding:6px 16px }
+  #locations button { width:100%; height:46px; display:flex; gap:8px; color:inherit;
+    font:600 14px system-ui; border-radius:0; border-bottom:1px solid #d7e0db; background:transparent; text-align:left }
+  #locations button:hover { background:#dae5df; filter:none }
+  #locations b { font-size:12px; display:grid; place-items:center; background:#115747;
+    color:white; width:24px; height:24px; flex:none; border-radius:50% }
+  footer { display:flex; justify-content:space-between; flex-wrap:wrap; padding:8px 16px 16px; font-size:12px }
+  a { color:inherit }
+  @media (any-pointer:coarse), (max-width:720px) {
+    .pad { display:flex }
+    #hud #map { bottom:auto; right:0; top:58px; width:108px; height:108px; border-width:2px }
+    #map svg { width:29px; height:29px; padding:6px; bottom:0 }
+  }
+  @media (max-width:430px), (max-height:440px) {
+    #hud { inset:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+        max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)) }
+    #actions { gap:4px }
+    button { width:44px; height:44px }
+    #meter { gap:6px; padding:7px 8px }
+    #place { font-size:11px; width:99px }
+    #speed { font-size:22px }
+    #limit { width:34px; height:34px; font-size:16px; line-height:26px }
+    #hud #map { top:52px; width:90px; height:90px }
+    .pad button { width:54px; height:54px }
+    #locations { gap:0 6px; padding:6px 10px }
+    #locations button { font-size:12px; gap:5px }
+  }
+  @media (max-width:340px) { #limit { display:none } }
+</style>
+</head>
+<body>
+<progress aria-label="Memuat Relife Greenville"></progress>
+<output hidden></output>
+<canvas id="scene" aria-label="Relife Greenville, Cileungsi"></canvas>
+<!-- Lucide, see LICENSE-lucide.txt -->
+<div id="hud" hidden>
+  <div id="meter">
+    <div id="limit" aria-label="Batas kecepatan">15</div>
+    <div><span id="speed">0</span> <small>km/h</small><div id="place"></div></div>
+  </div>
+  <div id="actions">
+    <button id="guide" title="Ikuti rute" aria-label="Ikuti rute" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+    </button>
+    <button id="vehicle" hidden title="Pakai sepeda" aria-label="Pakai sepeda">
+      <svg viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+      <svg viewBox="0 0 24 24" hidden><path d="m18 14-1-3M3 9l6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81"/><path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5"/><circle cx="19" cy="17" r="3"/><circle cx="5" cy="17" r="3"/></svg>
+    </button>
+    <button id="reset" title="Kembali ke awal" aria-label="Kembali ke awal">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>
+    </button>
+  </div>
+  <button id="map" title="Pilih lokasi" aria-label="Pilih lokasi" aria-haspopup="dialog">
+    <canvas width="360" height="360"></canvas>
+    <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+  </button>
+  <div class="pad">
+    <button id="left" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button id="right" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="pad">
+    <button id="brake" aria-label="Rem"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="go" aria-label="Maju"><svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+  </div>
+</div>
+<dialog aria-labelledby="title">
+  <header><h2 id="title">Relife Greenville</h2>
+    <button id="close" aria-label="Tutup" title="Tutup"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </header>
+  <canvas id="plan" width="1040" height="590"></canvas>
+  <div id="locations"></div>
+  <footer><span>Taman tengah &middot; 516 m</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a></footer>
+</dialog>
+<script>
+  window.__stage = 'modules';
+  function fail(reason) {
+    window.__failure = String(reason);
+    const output = document.querySelector('output');
+    output.hidden = false;
+    output.textContent = 'Pratinjau tidak tersedia. ' + window.__failure;
+  }
+  addEventListener('error',e=>fail(e.message));
+  addEventListener('unhandledrejection',e=>fail(e.reason));
+</script>
+<script type="module" src="./preview-v2.js"></script>
+</body>
+</html>

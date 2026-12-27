@@ -1,0 +1,804 @@
+{
+  "chrome": "159.0.8154.112",
+  "desktop": {
+    "frames": {
+      "spawn": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 96,
+        "tris": 559192,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 1,
+        "view": 0,
+        "camera": [
+          -3.3070370210742177,
+          1.8009047296782772,
+          3.1974217959544475
+        ],
+        "ride": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "heading": 1.0122488888823773,
+          "vehicle": "motorbike",
+          "place": "Simpang barat",
+          "distance": 0,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": true,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "submitMs": 8331,
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 129,
+        "deviation": 56,
+        "clippedPct": 0,
+        "sha256": "7c5fe5ccdae9940e345ca975ee74f03a631b91f245f2c98938771723f3275cd3"
+      },
+      "rise": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 56,
+        "tris": 362718,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 2,
+        "view": 0,
+        "camera": [
+          73.92630245716866,
+          6.247453457667732,
+          -43.74786878577029
+        ],
+        "ride": {
+          "position": [
+            76.71013020621237,
+            4.499329128955574,
+            -47.409876850159854
+          ],
+          "heading": 0.8599918849349284,
+          "vehicle": "motorbike",
+          "place": "Taman tengah",
+          "distance": 90.71555555553584,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": true,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 132,
+        "deviation": 55,
+        "clippedPct": 0,
+        "changedPct": 96.33,
+        "sha256": "8f134d16efce932a93ea35cec614cc86524741389b79f4e4911854e282e4bcb8"
+      },
+      "north-bend": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 75,
+        "tris": 475932,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 4,
+        "view": 0,
+        "camera": [
+          137.4482453342559,
+          2.2432420598135794,
+          -92.56987149214939
+        ],
+        "ride": {
+          "position": [
+            141.96112243205283,
+            0.4630156141544919,
+            -91.67883821545334
+          ],
+          "heading": 1.9757314488910227,
+          "vehicle": "bicycle",
+          "place": "Tikungan utara",
+          "distance": 174.04888888885023,
+          "speed": 12,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": true,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 149,
+        "deviation": 55,
+        "clippedPct": 0,
+        "changedPct": 95.77,
+        "sha256": "8580642b0263542a0ed8d0ce1600f24d6b70a15f71102a320e54f8ee129164e6"
+      },
+      "lake": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 100,
+        "tris": 540640,
+        "reflection": {
+          "calls": 100,
+          "tris": 541210
+        },
+        "frame": 7,
+        "view": 0,
+        "camera": [
+          101.42118977602142,
+          19.36077167760183,
+          20.661704601888523
+        ],
+        "ride": {
+          "position": [
+            114.51299999999999,
+            1.8540520676568466,
+            27.448000000000057
+          ],
+          "heading": -2.884160002718119,
+          "vehicle": "bicycle",
+          "place": "Taman danau",
+          "distance": 312.76637953037033,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": true,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 133,
+        "deviation": 36,
+        "clippedPct": 0,
+        "changedPct": 97.83,
+        "sha256": "11305fe4b6535875fb71af58629e48fcb396d3b8b242bc25e0156ee76f3ef96e"
+      },
+      "mosque": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 124,
+        "tris": 421072,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 8,
+        "view": 0,
+        "camera": [
+          -12.775823965839276,
+          1.79,
+          -2.17859868811253
+        ],
+        "ride": {
+          "position": [
+            -17.37,
+            0,
+            -2.41
+          ],
+          "heading": -1.3604704531298388,
+          "vehicle": "bicycle",
+          "place": "Masjid Al Barakah",
+          "distance": 515.393841853414,
+          "speed": 0,
+          "limit": 6,
+          "zone": "masjid",
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 151,
+        "deviation": 49,
+        "clippedPct": 0,
+        "changedPct": 98.38,
+        "sha256": "710438a9b2b44363bc3cdcfcd8122e390368d5a86e17d01a216c88028a863274"
+      },
+      "monument": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 60,
+        "tris": 343254,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 9,
+        "view": 0,
+        "camera": [
+          -348.0948417859783,
+          13.59,
+          -186.72600189971357
+        ],
+        "ride": {
+          "position": [
+            -343.6004811758643,
+            11.8,
+            -185.74583726749321
+          ],
+          "heading": 2.5755218550722265,
+          "vehicle": "bicycle",
+          "place": "Gerbang utama",
+          "distance": 0,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 128,
+        "deviation": 53,
+        "clippedPct": 0,
+        "changedPct": 98.84,
+        "sha256": "72085fde67a45894b611cb03f070cbf376fa56cb7867b94010859ebd120d26c2"
+      },
+      "lakesville": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 87,
+        "tris": 551476,
+        "reflection": {
+          "calls": 82,
+          "tris": 551054
+        },
+        "frame": 10,
+        "view": 0,
+        "camera": [
+          139.8302849854862,
+          3.48904542934104,
+          -9.583566185617373
+        ],
+        "ride": {
+          "position": [
+            144.16,
+            1.824912147631033,
+            -8.03
+          ],
+          "heading": 2.125302363719505,
+          "vehicle": "bicycle",
+          "place": "Lakesville",
+          "distance": 268.46661789518237,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 151,
+        "deviation": 56,
+        "clippedPct": 0,
+        "changedPct": 97.91,
+        "sha256": "bece769e88668f0e2b6a57e2cd4769cf19dd713bd16aa91f07c5df8bbb1c4c5e"
+      },
+      "houses": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 73,
+        "tris": 460112,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 14,
+        "view": 0,
+        "camera": [
+          177.6023732618001,
+          3.97,
+          -0.30277527886287114
+        ],
+        "ride": {
+          "position": [
+            182.11,
+            2.18,
+            -1.22
+          ],
+          "heading": 1.8800541297693323,
+          "vehicle": "motorbike",
+          "place": "Lakesville",
+          "distance": 251.88256303206504,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 171,
+        "deviation": 44,
+        "clippedPct": 0,
+        "changedPct": 96.66,
+        "sha256": "1e45bf188591c5235603663741e0676ac5ca3594f2cb844cc1ff3fd6ef26d071"
+      },
+      "gallery": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 60,
+        "tris": 364086,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 15,
+        "view": 0,
+        "camera": [
+          -306.78932372828734,
+          13.59,
+          -157.427407820101
+        ],
+        "ride": {
+          "position": [
+            -303.91,
+            11.8,
+            -153.84
+          ],
+          "heading": 1.4052564513562156,
+          "vehicle": "motorbike",
+          "place": "Galeri",
+          "distance": 0,
+          "speed": 0,
+          "limit": 6,
+          "zone": "gallery",
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 152,
+        "deviation": 56,
+        "clippedPct": 0,
+        "changedPct": 93.68,
+        "sha256": "6f951ded079e008de45cbe5131331357cb8473731becdcc5f146489ec9260aad"
+      },
+      "school": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 60,
+        "tris": 319534,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 16,
+        "view": 0,
+        "camera": [
+          -44.567168881168946,
+          2.3353968268224294,
+          36.597247603777625
+        ],
+        "ride": {
+          "position": [
+            -48.6,
+            0.5425456240603377,
+            38.81
+          ],
+          "heading": -1.5126290855297473,
+          "vehicle": "motorbike",
+          "place": "SMPIT",
+          "distance": 494.4269047600201,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 166,
+        "deviation": 49,
+        "clippedPct": 0,
+        "changedPct": 96.74,
+        "sha256": "939c3e4daa377fe5a8770e2e11fffaee25f84cd4b60d762062a72cc542594b2e"
+      },
+      "court": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 53,
+        "tris": 385000,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 17,
+        "view": 0,
+        "camera": [
+          -137.39868716857248,
+          1.79,
+          3.3832062355123576
+        ],
+        "ride": {
+          "position": [
+            -136.46,
+            0,
+            -1.12
+          ],
+          "heading": -1.1844941131111049,
+          "vehicle": "motorbike",
+          "place": "Lapangan",
+          "distance": 502.8150095335843,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 126,
+        "deviation": 53,
+        "clippedPct": 0,
+        "changedPct": 98.83,
+        "sha256": "b4384aaeaabe4e647642d041a6dad824ee383a698bb9752c28ffaf20a840a6ad"
+      },
+      "flowerville": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 70,
+        "tris": 315202,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 18,
+        "view": 0,
+        "camera": [
+          19.78791009233048,
+          3.4266790083810483,
+          110.06511714195635
+        ],
+        "ride": {
+          "position": [
+            18.96,
+            1.6176556042514172,
+            114.59
+          ],
+          "heading": -2.7506260719919804,
+          "vehicle": "motorbike",
+          "place": "Flowerville",
+          "distance": 418.83773151667594,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          1280,
+          720
+        ],
+        "mean": 168,
+        "deviation": 46,
+        "clippedPct": 0,
+        "changedPct": 96.97,
+        "sha256": "af3a165a7fe653082e6b2ca54b22fb9d790addc87d36f27a64a29c06e503e923"
+      }
+    },
+    "paving": {
+      "samples": 3159,
+      "misses": [],
+      "collisions": [],
+      "maxError": 0.0008453724900383541,
+      "roads": 20
+    },
+    "before": {
+      "position": [
+        -0.04992343147869588,
+        0.000134895230971812,
+        0.2543781433904902
+      ],
+      "heading": 0.9591180890592852,
+      "vehicle": "bicycle",
+      "place": "Simpang barat",
+      "distance": 516.1148888888436,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": true,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "wrapped": {
+      "position": [
+        0.6661579840097961,
+        0.00020817100365434223,
+        -0.3239945871108619
+      ],
+      "heading": 1.1181177242047509,
+      "vehicle": "bicycle",
+      "place": "Simpang barat",
+      "distance": 0.74076920120865,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": true,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "throughGate": {
+      "position": [
+        157.92221130698772,
+        2.1485395869921495,
+        0.4932440610686779
+      ],
+      "heading": 2.125302363719505,
+      "vehicle": "bicycle",
+      "place": "Lakesville",
+      "distance": 270.9744654107442,
+      "speed": 6,
+      "limit": 6,
+      "zone": "gate",
+      "blocked": null,
+      "guided": false,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "rejoined": {
+      "position": [
+        131.65757052673067,
+        1.5146011919302336,
+        -10.579403235351068
+      ],
+      "heading": -2.6874321716503684,
+      "vehicle": "bicycle",
+      "place": "Taman tengah",
+      "distance": 270.9744654107442,
+      "speed": 0,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": true,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "errors": []
+  },
+  "mobile": {
+    "frames": {
+      "mobile-spawn": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 62,
+        "tris": 424580,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 1,
+        "view": 0,
+        "camera": [
+          -2.7176468648842422,
+          1.7945978205042699,
+          2.059749731632981
+        ],
+        "ride": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "heading": 1.0122488888823773,
+          "vehicle": "motorbike",
+          "place": "Simpang barat",
+          "distance": 0,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": true,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "submitMs": 7771,
+        "size": [
+          585,
+          1266
+        ],
+        "mean": 145,
+        "deviation": 52,
+        "clippedPct": 0,
+        "sha256": "ad7a16ef160673ae6e1f846af1353ffb0d26c14f30d71fca4c193f0ba4e7d57f"
+      },
+      "mobile-lakesville": {
+        "trees": 259,
+        "houses": {
+          "house_old": 45,
+          "house_laguna": 38
+        },
+        "calls": 79,
+        "tris": 515914,
+        "reflection": {
+          "calls": 0,
+          "tris": 0
+        },
+        "frame": 7,
+        "view": 0,
+        "camera": [
+          141.11130221745705,
+          3.5248704665061705,
+          -9.557617514266887
+        ],
+        "ride": {
+          "position": [
+            144.16,
+            1.824912147631033,
+            -8.03
+          ],
+          "heading": 2.125302363719505,
+          "vehicle": "bicycle",
+          "place": "Lakesville",
+          "distance": 268.46661789518237,
+          "speed": 0,
+          "limit": 15,
+          "zone": null,
+          "blocked": null,
+          "guided": false,
+          "length": 516.3741196876351,
+          "horizontal": 516.0137858443226
+        },
+        "size": [
+          585,
+          1266
+        ],
+        "mean": 175,
+        "deviation": 39,
+        "clippedPct": 0,
+        "changedPct": 95.69,
+        "sha256": "37a729ae31cf9336727e909d39193db23313c62c98ec6e2451daa925a5b8833a"
+      }
+    },
+    "moving": {
+      "position": [
+        2.4420399268054482,
+        0.002627559971781171,
+        -1.1877178338853858
+      ],
+      "heading": 1.1181177242047506,
+      "vehicle": "motorbike",
+      "place": "Simpang barat",
+      "distance": 2.715555555555852,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": true,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "turn": {
+      "position": [
+        3.5736636947293086,
+        0.005710564007803868,
+        -1.4232168286163398
+      ],
+      "heading": 1.59061772420475,
+      "vehicle": "motorbike",
+      "place": "Simpang barat",
+      "distance": 3.8362067184303896,
+      "speed": 12,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": false,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "braked": {
+      "position": [
+        4.72343779164338,
+        0.010216594575902498,
+        -1.4004237141861702
+      ],
+      "heading": 1.59061772420475,
+      "vehicle": "motorbike",
+      "place": "Simpang barat",
+      "distance": 4.860214936056764,
+      "speed": 4.799999999999986,
+      "limit": 15,
+      "zone": null,
+      "blocked": null,
+      "guided": false,
+      "length": 516.3741196876351,
+      "horizontal": 516.0137858443226
+    },
+    "errors": []
+  }
+}

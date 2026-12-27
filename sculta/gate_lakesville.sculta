@@ -1,0 +1,12 @@
+# Metres, Z up, street facing -Y. Only the beam crosses the carriageway.
+def white(p) = p | mat("painted_concrete", color=(0.90,0.88,0.82), roughness=0.72)
+def footing(p) = p | mat("grey_concrete", color=(0.39,0.40,0.37), roughness=0.89)
+
+islands = footing(box(2.59,2.75,0.15,z0=0,at=[(-4.93,0,0),(4.93,0,0)]))
+brick_pier = box(1.35,1.12,3.84,z0=0.15) | move(-4.4,-0.12,0) | mat("warm_brick", color=(0.61,0.23,0.12), roughness=0.92)
+overhead_beam = white(box(10.64,1.14,0.48,at=(0.13,0.19,4.20)))
+fins = white(box(0.105,0.44,3.94,at=[(3.70,0.19,2.10),(3.98,0.19,2.10),(4.26,0.19,2.10),(4.54,0.19,2.10),(4.82,0.19,2.10),(5.10,0.19,2.10),(5.38,0.19,2.10)]))
+side_brace = white(box(0.22,0.29,4.30) | rot(0,16,0) | move(-5.02,-0.43,2.20))
+plaque = box(2.13,0.135,0.59,at=(4.64,-0.20,2.04)) | mat("cluster_teal", color=(0.04,0.26,0.25), roughness=0.6)
+cluster_name = white(text3d("LAKESVILLE",height=0.23,depth=0.029) | align(x,center,4.64) | rot(90,0,0) | align(y,center,-0.275) | align(z,center,2.04))
+planting = box(1.91,0.44,0.23,at=(4.71,-0.86,0.255)) | bevel(vertical,0.15,segs=2) | mat("hedge", color=(0.095,0.26,0.11), roughness=0.92)

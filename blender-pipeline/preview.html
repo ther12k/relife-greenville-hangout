@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Relife Greenville Lakesville</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin:0; overflow:hidden; background:#d8dedb; font:14px system-ui,sans-serif; color:white }
+  canvas { display:block; width:100%; height:100dvh; touch-action:none; cursor:grab }
+  canvas:active { cursor:grabbing }
+  progress { position:fixed; inset:0; margin:auto; accent-color:#15645a }
+  #hud { position:fixed; z-index:1; pointer-events:none; user-select:none;
+    inset:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+      max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)) }
+  #meter, button { background:rgba(15,32,30,.87); box-shadow:0 2px 10px #0c191832;
+    border:1px solid #ffffff4d; color:white }
+  #meter, #actions, .pad { position:absolute; display:flex; gap:8px; align-items:center }
+  #meter { padding:8px 12px; border-radius:8px; gap:12px }
+  #speed { font:bold 26px/1 system-ui; display:inline-block; min-width:2ch; text-align:right }
+  #meter small { font-size:12px; font-weight:600 }
+  #place { width:74px; font-size:12px; font-weight:500; color:#e3f5ee }
+  #limit { background:white; color:#1c2325; border:4px solid #dc392f; border-radius:50%;
+    width:30px; height:30px; text-align:center; font:bold 18px/30px system-ui }
+  #actions { right:0 }
+  button { display:grid; place-items:center; width:46px; height:46px; padding:0; border-radius:50%;
+    touch-action:none; pointer-events:auto; cursor:pointer; -webkit-tap-highlight-color:transparent }
+  button[hidden], svg[hidden], .pad { display:none }
+  button:focus-visible { outline:3px solid #ffcd72; outline-offset:3px }
+  button[aria-pressed=true] { background:#116658; border-color:#bdf1d3 }
+  button:active, button.active { color:#13261f; background:#ffcf7b }
+  svg { display:block; width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2;
+    stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+  .pad { bottom:0; gap:10px }
+  .pad:last-child { right:0 }
+  .pad button { width:60px; height:60px }
+  .pad svg { width:32px; height:32px }
+  #go:not(.active) { background:#116658ed }
+  @media (any-pointer:coarse), (max-width:720px) { .pad { display:flex } }
+  @media (max-width:370px) {
+    #actions { gap:4px } button { width:42px; height:42px }
+    #meter { gap:6px; padding:6px 8px } #place { max-width:78px }
+    .pad button { width:52px; height:52px }
+  }
+</style>
+<script type="importmap">{"imports":{"three":"../hangout-astra/lib/three.module.min.js"}}</script>
+</head>
+<body>
+<progress aria-label="Memuat Lakesville"></progress>
+<!-- Lucide icons, see LICENSE-lucide.txt. -->
+<div id="hud" hidden>
+  <div id="meter">
+    <div id="limit" aria-label="Batas kecepatan">15</div>
+    <div><span id="speed">0</span> <small>km/h</small><div id="place">Lakesville</div></div>
+  </div>
+  <div id="actions">
+    <button id="guide" title="Ikuti rute" aria-label="Ikuti rute" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+    </button>
+    <button id="vehicle" hidden title="Pakai sepeda" aria-label="Pakai sepeda">
+      <svg viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+      <svg viewBox="0 0 24 24" hidden><path d="m18 14-1-3M3 9l6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81"/><path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5"/><circle cx="19" cy="17" r="3"/><circle cx="5" cy="17" r="3"/></svg>
+    </button>
+    <button id="reset" title="Kembali ke awal" aria-label="Kembali ke awal">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg>
+    </button>
+  </div>
+  <div class="pad">
+    <button id="left" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button id="right" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+  <div class="pad">
+    <button id="brake" aria-label="Rem"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="go" aria-label="Maju"><svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+  </div>
+</div>
+<script>
+  window.__stage = 'modules';
+  addEventListener('error', e => { window.__failure = e.message; });
+  addEventListener('unhandledrejection', e => { window.__failure = String(e.reason); });
+</script>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from './GLTFLoader.js';
+import { Course, Ride } from './ride.js';
+import { rideControls } from './controls.js';
+
+const start = performance.now();
+const params = new URLSearchParams(location.search);
+const still = params.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scenic = params.has('scenic');
+// Retain depth between presentations so only the lake needs redrawing at rest.
+const renderer = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const canvas = renderer.domElement;
+canvas.setAttribute('aria-label','Relife Greenville Lakesville');
+document.body.appendChild(canvas);
+renderer.outputColorSpace = T.SRGBColorSpace;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+const scene = new T.Scene();
+scene.fog = new T.FogExp2(0xe5c8aa,.0115);
+const camera = new T.PerspectiveCamera(48,1,.08,260);
+const TAU = Math.PI*2;
+let seed = 7491;
+function rand(a=0,b=1) {
+  seed = (Math.imul(1664525,seed) + 1013904223) >>> 0;
+  return a + (b-a)*seed/4294967296;
+}
+
+// A repeatable, filtered noise field for the high cloud layer and lake capillaries.
+const noise = new T.DataTexture(Uint8Array.from({length:256*256},()=>rand(0,256)),256,256,T.RedFormat);
+noise.wrapS = noise.wrapT = T.RepeatWrapping;
+noise.magFilter = T.LinearFilter;
+noise.minFilter = T.LinearMipmapLinearFilter;
+noise.generateMipmaps = noise.needsUpdate = true;
+const sky = new T.Mesh(new T.SphereGeometry(120,32,16),new T.ShaderMaterial({
+  side:T.BackSide, depthWrite:false, uniforms:{noiseMap:{value:noise}},
+  vertexShader:`
+    varying vec3 direction;
+    void main(){
+      direction = position;
+      vec4 clip = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.);
+      gl_Position = clip.xyww;
+    }`,
+  fragmentShader:`
+    varying vec3 direction;
+    uniform sampler2D noiseMap;
+    float clouds(vec2 p){
+      float value = 0.;
+      float weight = .5;
+      for(int i=0; i<6; i++){
+        value += weight * texture2D(noiseMap,p/256.).r;
+        p = mat2(1.72,1.13,-1.13,1.72)*p + 19.4;
+        weight *= .51;
+      }
+      return value;
+    }
+    float ridge(float azimuth,float layer){
+      vec2 p = vec2(azimuth,layer);
+      return .039*texture2D(noiseMap,p*vec2(.014,.23)).r
+           + .013*texture2D(noiseMap,p*vec2(.095,.58)).r
+           + .007*texture2D(noiseMap,p*vec2(.47,.71)).r
+           + .004*texture2D(noiseMap,p*vec2(1.87,.86)).r;
+    }
+    void main(){
+      vec3 ray = normalize(direction);
+      float h = max(0.,ray.y);
+      // The low western sun is just outside the view, not a disc facing the lens.
+      float west = pow(max(0.,dot(ray,normalize(vec3(-.88,.33,.28)))),3.);
+      vec3 horizon = mix(vec3(1.65,.84,.45),vec3(3.,1.28,.43),west);
+      vec3 c = mix(horizon,vec3(.116,.316,.59),1.-exp(-h*7.8));
+      c = mix(c,vec3(.044,.161,.35),smoothstep(.14,.82,h));
+      vec2 p = ray.xz/(h+.035)*vec2(2.5,4.6)+vec2(44.,19.);
+      float n = clouds(p+.19*clouds(p*4.));
+      float wisps = clouds(p*vec2(.54,2.1)+n*.6);
+      float cover = smoothstep(.47,.71,n*.57+wisps*.43)*smoothstep(.01,.18,h);
+      vec3 cloud = mix(vec3(1.9,1.03,.56),vec3(.45,.48,.54),smoothstep(.53,.81,n));
+      c = mix(c,cloud+west*vec3(.8,.48,.2),cover*.86);
+      // Atmospheric layers behind the last houses, also visible in glazing.
+      float a = atan(ray.x,-ray.z);
+      vec3 mist = vec3(.85,.59,.36)*(1.-smoothstep(-.04,.08,ray.y));
+      c = mix(c,vec3(.59,.54,.5)+mist*.65,smoothstep(-.002,.002,.038+ridge(a,1.)-ray.y));
+      c = mix(c,vec3(.26,.29,.26)+mist*.68,smoothstep(-.001,.001,.008+ridge(a,2.)-ray.y));
+      c = mix(c,vec3(.16,.2,.14)+mist*.59,smoothstep(-.001,.001,ridge(a,3.)*.79-ray.y));
+      if(ray.y<0.) c = mix(c,vec3(.14,.12,.075),smoothstep(0.,.22,-ray.y));
+      gl_FragColor = vec4(c,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+}));
+sky.frustumCulled = false;
+sky.renderOrder = 100;
+scene.add(sky);
+const pmrem = new T.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new T.Scene().add(sky.clone()),.025).texture;
+scene.environmentIntensity = .48;
+pmrem.dispose();
+const sun = new T.DirectionalLight(0xffcd91,5.3);
+sun.target.position.set(-12,2,-7);
+sun.position.copy(sun.target.position).add(new T.Vector3(-49,24,31));
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-51,right:51,top:25,bottom:-22,near:5,far:125});
+sun.shadow.normalBias = .012;
+sun.shadow.bias = -.00013;
+scene.add(sun,sun.target,new T.HemisphereLight(0xc0ddff,0xe5bc98,1.05));
+
+window.__stage = 'assets';
+const gltfLoader = new GLTFLoader(), textureLoader = new T.TextureLoader();
+const anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
+async function surface(name, metres, roughness, tint, strength) {
+  const [map,normalMap,roughnessMap] = await Promise.all(['base.jpg','normal.jpg','mr.png'].map(async file=>{
+    const t = await textureLoader.loadAsync(`textures/${name}-${file}`);
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    t.repeat.setScalar(1/metres);
+    t.anisotropy = anisotropy;
+    return t;
+  }));
+  map.colorSpace = T.SRGBColorSpace;
+  return new T.MeshStandardMaterial({map,normalMap,roughnessMap,roughness,color:tint,
+    normalScale:new T.Vector2(strength,strength)});
+}
+async function loadAsset(name) {
+  const {scene:asset} = await gltfLoader.loadAsync(name+'.glb');
+  asset.traverse(m=>{
+    if (!m.isMesh) return;
+    m.receiveShadow = m.castShadow = true;
+    if (m.material.map) m.material.map.anisotropy = m.material.alphaTest ? 2 : anisotropy;
+    if (m.material.alphaTest) m.material.alphaToCoverage = true;
+  });
+  return asset;
+}
+async function optionalBicycle() {
+  try {
+    const res = await fetch('bicycle.glb');
+    if (!res.ok || res.status === 204) return null;
+    return (await gltfLoader.parseAsync(await res.arrayBuffer(), './')).scene;
+  } catch (error) {
+    console.warn('Bicycle unavailable', error);
+    return null;
+  }
+}
+const [gate,house,masjid,warung,bike,tree,paving,lawn,wood,plaster,track,bicycle] = await Promise.all([
+  ...['gate','house','masjid','warung','motorbike','tree'].map(loadAsset),
+  surface('paving',1.8,.76,0xffeee4,.82),
+  surface('grass',2.51,.97,0xffefbc,.57),
+  surface('wood',1.5,.78,0xe4b88b,.7),
+  surface('plaster',1,.89,0xd9d1ba,.38),
+  fetch('../track.json').then(r=>r.json()),
+  scenic ? null : optionalBicycle(),
+]);
+const course = new Course(track);
+const ride = new Ride(course);
+window.__stage = 'landscape';
+function mesh(geometry, material, x, y, z, cast=true) {
+  const m = new T.Mesh(geometry,material);
+  m.position.set(x,y,z);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+function place(asset,x,z,angle=0,y=0) {
+  const obj = asset.clone();
+  obj.position.set(x,y,z);
+  obj.rotation.y = angle;
+  scene.add(obj);
+  if (asset !== gate) {
+    const {min,max} = new T.Box3().setFromObject(obj,true);
+    course.block(asset===bike ? 'parked scooter' : 'building',min.x,min.z,max.x,max.z,max.y);
+  }
+  return obj;
+}
+function instances(geometry,material,transforms,cast=true) {
+  const batch = new T.InstancedMesh(geometry,material,transforms.length);
+  const dummy = new T.Object3D();
+  transforms.forEach(([x,y,z,angle=0,s=1,sy=s,sz=s],i)=>{
+    dummy.position.set(x,y,z);
+    dummy.rotation.y = angle;
+    dummy.scale.set(s,sy,sz);
+    dummy.updateMatrix();
+    batch.setMatrixAt(i,dummy.matrix);
+  });
+  batch.castShadow = cast;
+  batch.receiveShadow = true;
+  scene.add(batch);
+  return batch;
+}
+
+// A second UV set projects one shared, soft contact mask in world metres.
+// Sun shadows are separate: they retain the silhouette of each leaf and wheel.
+const contact = document.createElement('canvas');
+contact.width = contact.height = 2048;
+const ctx = contact.getContext('2d');
+ctx.fillStyle = '#fff';
+ctx.fillRect(0,0,2048,2048);
+ctx.beginPath();
+ctx.rect(1,1,2046,2046);
+ctx.clip();
+const occlusion = new T.CanvasTexture(contact);
+occlusion.channel = 1;
+function footprint(x,z,w,d,opacity,blur,angle=0) {
+  ctx.save();
+  ctx.translate(1024+(x+12)*16,1024+(z+7)*16);
+  ctx.rotate(-angle);
+  ctx.filter = `blur(${blur*16}px)`;
+  ctx.fillStyle = `rgba(0,0,0,${opacity})`;
+  ctx.fillRect(-8*w,-8*d,16*w,16*d);
+  ctx.restore();
+}
+function ground(mat,left,right,back,front,y) {
+  const geo = new T.PlaneGeometry(right-left,front-back);
+  geo.rotateX(-Math.PI/2);
+  geo.translate((right+left)/2,y,(back+front)/2);
+  finishGround(mat,geo);
+}
+function finishGround(mat,geo) {
+  const {position} = geo.attributes;
+  const uv = new T.BufferAttribute(new Float32Array(position.count*2),2);
+  const uv1 = uv.clone();
+  for (let i=0; i<position.count; i++) {
+    const x = position.getX(i), z = position.getZ(i);
+    uv.setXY(i,x,-z);
+    uv1.setXY(i,.5+(x+12)/128,.5-(z+7)/128);
+  }
+  geo.setAttribute('uv',uv);
+  geo.setAttribute('uv1',uv1);
+  mat.aoMap = occlusion;
+  return mesh(geo,mat,0,0,0,false);
+}
+function strip(mat,rows) {
+  const geo = new T.BufferGeometry(), indices = [];
+  geo.setAttribute('position',new T.Float32BufferAttribute(rows.flat(2),3));
+  const stride = rows[0].length;
+  for (let i=0;i<rows.length-1;i++) {
+    for (let j=0;j<stride-1;j++) {
+      const a = i*stride+j;
+      indices.push(a,a+1,a+stride,a+1,a+stride+1,a+stride);
+    }
+  }
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return finishGround(mat,geo);
+}
+const stone = plaster.clone();
+stone.color.setHex(0x99917f);
+const iron = new T.MeshStandardMaterial({color:0x323c38,roughness:.46,metalness:.72});
+const warm = new T.MeshStandardMaterial({color:0xffd396,emissive:0xffb25c,emissiveIntensity:2.1});
+const sidewalk = paving.clone();
+sidewalk.color.setRGB(2.3,2.08,1.81);
+sidewalk.roughness = .92;
+const { water:{xMin:bank,zMin:pier,levelM:waterY}, street } = track.sceneContext;
+ground(lawn,-105,bank,-115,58,-.035);
+ground(lawn,bank,130,-115,pier,-.035);
+ground(paving,street.xMin,street.xMax,-90,54,0);
+ground(sidewalk,7.4,19,-7.65,pier,.078);
+ground(lawn,7.4,bank,pier,50,.078);
+
+const blocks = paving.clone();
+blocks.color.setRGB(1.48,1.34,1.18);
+blocks.roughness = .96;
+const returnRows = course.rows.filter(row=>row.distance>=track.surfaceSections[1].fromM &&
+  row.distance<=track.surfaceSections.at(-1).fromM);
+const ribbon = strip(blocks,returnRows.map(({left,right})=>[left,right].map(p=>[p.x,p.y+.008,p.z])));
+
+// Lower the complete sidewalk span under each bend, including either edge
+// of the first and last quad touching the sidewalk, not just its centre.
+const ties = [];
+for (let i=1;i<returnRows.length;i++) {
+  const a = returnRows[i-1], b = returnRows[i];
+  const edges = [a.left,a.right,b.left,b.right];
+  if (edges.every(p=>p.x>street.xMin+.08) || edges.every(p=>p.x< -7.4)) continue;
+  const low = Math.min(...edges.map(p=>p.z))-.1, high = Math.max(...edges.map(p=>p.z))+.1;
+  const tie = ties.find(t=>t.start<=high && t.end>=low);
+  if (tie) { tie.start = Math.min(tie.start,low); tie.end = Math.max(tie.end,high); }
+  else ties.push({start:low,end:high,full:true});
+}
+const crossings = track.stops.map(({crossingZ:z})=>({start:z-.91,end:z+.91}));
+const gateBandZ = course.point(course.zones.find(zone=>zone.id==='gate').fromM).z;
+for (const {start,end} of crossings) ground(blocks,street.xMin,street.xMax,start,end,.006);
+ground(blocks,street.xMin,street.xMax,gateBandZ-.36,gateBandZ+.36,.006);
+const curb = [];
+const sidewalks = [];
+for (const side of [-1,1]) {
+  const cuts = (side<0 ? crossings.concat(ties) : [...crossings]).sort((a,b)=>a.start-b.start);
+  const edge = side<0 ? street.xMin : street.xMax;
+  const rows = [];
+  function section(z,inner=.078,outer=.078) {
+    const row = [[edge,inner,z],[side*6.14,outer,z],[side*7.4,outer,z]];
+    rows.push(side<0 ? row : row.reverse());
+  }
+  section(-75);
+  for (const {start,end,full} of cuts) {
+    section(start-1.12);
+    section(start,0,full ? 0 : .078);
+    section(end,0,full ? 0 : .078);
+    section(end+1.12);
+  }
+  section(54);
+  sidewalks.push(strip(sidewalk,rows));
+  // Close the vertical riser where the curb blocks give way to the ramp.
+  strip(stone,rows.map(row=>{
+    const [x,y,z] = side<0 ? row[0] : row.at(-1);
+    const face = [[x,-.035,z],[x,y,z]];
+    return side<0 ? face : face.reverse();
+  }));
+  for (let i=-93;i<68;i++) {
+    const z = i*.8;
+    if (!cuts.some(c=>z>=c.start-1.5 && z<=c.end+1.5)) curb.push([side*5.12,.045,z,0,.16,.12,.787]);
+  }
+  for (const [i,cut] of [...cuts,{start:54}].entries()) {
+    const z0 = cuts[i-1]?.end ?? -75;
+    footprint(side*5.1,(z0+cut.start)/2,.22,cut.start-z0-2,.62,.13);
+  }
+}
+for (let i=0; i<51; i++) curb.push([bank-.04,-.21,pier+.4+i*.8,0,.16,.56,.79]);
+for (let i=0; i<13; i++) curb.push([7.4+i*.9,-.2,pier,0,.894,.55,.16]);
+instances(new T.BoxGeometry(),stone,curb);
+const racks = [];
+for (const {id,crossingZ,bikeBay:[x,,z],dismountPathXZ} of track.stops) {
+  const left = x<0 ? x-1 : 7.4, right = x<0 ? -7.4 : dismountPathXZ.at(-1)[0]+1.1;
+  ground(sidewalk,left,right,Math.min(z-.92,crossingZ-.91),z+1.1,.078);
+  for (const offset of [-.38,.38]) {
+    const rz = z+(id==='masjid' ? .73 : 0)+offset;
+    racks.push([x,.078,rz]);
+    footprint(x,rz,1.02,.12,.72,.09);
+    course.block('rack',x-.51,rz-.04,x+.51,rz+.04,.86);
+  }
+}
+const hoop = new T.CatmullRomCurve3([[-.46,0],[-.46,.58],[-.4,.72],[0,.74],[.4,.72],[.46,.58],[.46,0]]
+  .map(([x,y])=>new T.Vector3(x,y,0)));
+instances(new T.TubeGeometry(hoop,20,.03,8),iron,racks);
+ground(wood,10,18,pier,pier+1.05,.094);
+mesh(new T.BoxGeometry(8,.23,.12),wood,14,-.025,pier+1);
+instances(new T.CylinderGeometry(.09,.11,.52,9),iron,
+  Array.from({length:7},(_,i)=>[10.2+i*1.26,-.17,pier+.88]));
+
+place(gate,0,0);
+for (const side of [-1,1]) {
+  const x = side*5.58;
+  course.block('gate pillar',x-.62,-1.03,x+.62,1.03);
+  course.block('gate planter',side<0 ? -8.2 : 5.8,-.44,side<0 ? -5.8 : 8.2,1.2,1.65);
+}
+for (const x of [-5.58,5.58,0]) {
+  const w = x ? 1.44 : 1.94, d = x ? 2.69 : 4.74;
+  footprint(x,0,w+.19,d+.19,.86,.12);
+  footprint(x,0,w+1.4,d+1.4,.55,.64);
+}
+for (const x of [-7,7]) footprint(x,.44,2.42,1.75,.7,.25);
+for (const [x,z,angle] of [[-12.5,-11,1.1],[-13,-24,1.3],[-12,-40,.35],[24,-11,-.42]]) {
+  place(house,x,z,angle);
+  footprint(x,z,9,9,.8,.6,angle);
+}
+place(masjid,12.22,-26,-.16);
+const cafe = place(warung,14.45,-3.09,-.54,.078);
+footprint(14.3,-2.8,5.4,4.85,.82,.45,-.54);
+for (const [x,z,r,y,paint] of [[4.17,5.46,2.76,0,0x337374],[11.6,-.22,.32,.078,0x983d29],[10.26,-.62,1.03,.078,0xe3dbbd]]) {
+  const scooter = place(bike,x,z,r,y);
+  scooter.traverse(m=>{
+    if (m.material?.name === 'scooter_paint') {
+      m.material = m.material.clone();
+      m.material.color.setHex(paint);
+    }
+  });
+  footprint(x,z,1.87,.56,.74,.21,r);
+  for (const wheel of [-.645,.645]) footprint(x+Math.cos(r)*wheel,z-Math.sin(r)*wheel,.31,.16,.98,.052,r);
+}
+
+// Separate the return grove so it can be culled from the street.
+const grove = [
+  [-9.3,1.65,1.28],[6.8,-10,.82],[18.62,-1.2,1.52],[-11.7,-4.1,1.06],
+  [-8,-17,1.28],[6,-29,1.21],[20,-13,1.48],[-7.9,-30,.95],
+  [-18,-6.8,1.37],[-8,18.93,1.34],[-9.3,-53,1.56],
+  [-24,-10,1.46],[-8.2,26,.91],[6.58,27.31,1.1,Math.PI/2],
+];
+const streetTrees = grove.length;
+grove.push([-36,-37,1.32],[-30,-27,1.07],[-36.2,-13,1.42],[-29.4,-4,1.15],
+  [-35.8,6,1.2],[-36.5,18,1.46],[-28,23,1.14],[-20,39.5,1.38],[-22,-54,1.16]);
+const transforms = grove.map(([x,z,s,angle])=>{
+  course.block('tree',x-.42*s,z-.42*s,x+.42*s,z+.42*s);
+  footprint(x,z,1.6*s,1.6*s,.82,.38);
+  const y = (Math.abs(x)<7.4 || (z>=-7.65 && x>7.4 && z<=pier)) ? .078 : -.035;
+  const rotation = rand(0,TAU);
+  return [x,y,z,angle ?? rotation,s,s*rand(.94,1.15),s];
+});
+tree.traverse(m=>{
+  if (!m.isMesh) return;
+  instances(m.geometry,m.material,transforms.slice(0,streetTrees));
+  instances(m.geometry,m.material,transforms.slice(streetTrees));
+});
+footprint(7.6,16,.59,31,.52,.19);
+footprint(8.46,16,.87,31,.86,.22);
+footprint(-11,.11,7,.88,.68,.26);
+
+mesh(new T.BoxGeometry(13,1.17,.24),plaster,-14.57,.55,-.39);
+mesh(new T.BoxGeometry(13,.08,.36),stone,-14.57,1.17,-.39);
+instances(new T.BoxGeometry(.42,1.37,.42),plaster,[-9,-12,-15,-18,-21].map(x=>[x,.65,-.39]));
+
+// A few recurved blade shapes, instanced in clumps and tinted from root to tip.
+function foliage(places,count,width,reach,base,tip) {
+  const xyz = [], rgb = [], indices = [];
+  for (let j=0; j<count; j++) {
+    const a = j*2.4, dx = Math.cos(a), dz = Math.sin(a), b = xyz.length/3;
+    const height = rand(.49,1.06), splay = rand(.16,1)*reach;
+    const start = new T.Color(base).multiplyScalar(rand(.68,1.2));
+    const end = new T.Color(tip).multiplyScalar(rand(.59,1.24));
+    for (const [t,side] of [[0,-1],[0,1],[.58,-1],[.58,1],[1,0]]) {
+      const spread = splay*(.13+t*t), w = width*side*(.56+t);
+      xyz.push(dx*spread-dz*w, height*(t*1.45-t*t*.56)-t*t*splay*.3, dz*spread+dx*w);
+      rgb.push(...start.clone().lerp(end,t*t).toArray());
+    }
+    indices.push(b,b+1,b+2,b+2,b+1,b+3,b+2,b+3,b+4);
+  }
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  geometry.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const material = new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.86});
+  const plants = instances(geometry,material,places);
+  places.forEach((_,i)=>plants.setColorAt(i,new T.Color().setRGB(rand(.68,1.08),rand(.71,1),rand(.62,1.1))));
+}
+const grasses = [], flax = [], blooms = [], rocks = [];
+for (let i=0;i<104;i++) {
+  const z = pier+.2+i*.29, patch = .5+.5*Math.sin(z*1.82+Math.sin(z*2.3));
+  grasses.push([rand(7.62,8.33),.069,z,rand(0,TAU),rand(.16,.48)]);
+  grasses.push([rand(8.21,8.54),.023,z,rand(0,TAU),rand(.22,.43)+patch*.36]);
+  if (patch>.32) flax.push([rand(7.91,8.41),.071,z,rand(0,TAU),rand(.28,.61)]);
+  if (patch>.68) blooms.push([rand(7.92,8.26),.24,z,rand(0,TAU),rand(.18,.4)]);
+  rocks.push([rand(8.48,8.65)+patch*.19,rand(-.26,-.14),z,rand(0,TAU),
+    rand(.19,.45),rand(.19,.39),rand(.24,.51)]);
+  if (patch>.56) grasses.push([rand(8.56,8.95),-.27,z,rand(0,TAU),rand(.62,1.16)]);
+}
+for (let i=0;i<45;i++) {
+  const x = rand(-16,-7.62), z = rand(.09,1.71);
+  flax.push([x,-.035,z,rand(0,TAU),rand(.57,1)]);
+  if (i%3===0) blooms.push([x,.12,z,rand(0,TAU),rand(.3,.6)]);
+}
+for (const side of [-1,1]) {
+  for (let j=0;j<29;j++) {
+    const x = side*rand(5.91,8.13);
+    flax.push([x,.47,rand(.52,1.04),rand(0,TAU),rand(.39,.73)]);
+    if (j%4===0) blooms.push([x,.64,rand(.52,1.04),rand(0,TAU),rand(.25,.52)]);
+  }
+}
+foliage(grasses,10,.021,.39,0x374529,0xc0c26b);
+foliage(flax,14,.044,.56,0x1b3420,0x67913b);
+foliage(blooms,5,.043,.26,0x89332a,0xff8053);
+const rock = new T.IcosahedronGeometry(1,1);
+const points = rock.attributes.position;
+for (let i=0;i<points.count;i++) {
+  const p = new T.Vector3().fromBufferAttribute(points,i);
+  const d = 1+.13*Math.sin(p.x*7+p.y*5-p.z*4)+.09*Math.cos(p.z*9+p.x*3);
+  points.setXYZ(i,p.x*d,p.y*d,p.z*d);
+}
+const granite = stone.clone();
+granite.normalScale.setScalar(1.3);
+granite.roughness = .61;
+const riprap = instances(rock,granite,rocks);
+rocks.forEach((_,i)=>riprap.setColorAt(i,new T.Color(0xd4d9df).multiplyScalar(rand(.46,1.1))));
+
+// Low path lights leave the entry sign and the view over the water clear.
+const posts = [2.7,8.25,13.8,19.35,24.9,30.45].map(z=>[7.63,.409,z]);
+for (const x of [10.18,17.82]) posts.push([x,.43,1.71]);
+for (const [x,,z] of posts) footprint(x,z,.23,.23,.93,.08);
+occlusion.needsUpdate = true;
+instances(new T.CylinderGeometry(.066,.083,.67,12),iron,posts);
+instances(new T.CylinderGeometry(.063,.063,.135,12),warm,posts.map(([x,y,z])=>[x,y+.391,z]));
+instances(new T.CylinderGeometry(.09,.09,.044,12),iron,posts.map(([x,y,z])=>[x,y+.48,z]));
+const bulbs = Array.from({length:14},(_,i)=>[i*.326-2.12,2.05-.104*Math.sin(i*Math.PI/13),2.19]);
+const string = new T.CatmullRomCurve3(bulbs.map(([x,y,z])=>new T.Vector3(x,y+.055,z)));
+cafe.add(new T.Mesh(new T.TubeGeometry(string,15,.009,5),iron));
+cafe.add(instances(new T.SphereGeometry(.047,8,6),warm,bulbs,false));
+
+// Fallen leaves break up the repeat beside the kerb, with a few on the drive.
+const litter = [];
+for (let i=0;i<250;i++) {
+  const x = rand()<.64 ? rand(3.48,4.99) : rand(5.21,7.29);
+  litter.push([x,x<5?.007:.085,rand(1.9,27),rand(0,TAU),rand(.025,.067),.005,rand(.012,.028)]);
+}
+const leaf = instances(new T.OctahedronGeometry(),new T.MeshStandardMaterial({roughness:.87}),litter,false);
+litter.forEach((_,i)=>leaf.setColorAt(i,new T.Color().setHSL(rand(.061,.19),rand(.32,.64),rand(.11,.26))));
+
+// The reflected camera shares the lens. Its cached image is invalidated by a
+// move or resize, not by ripples: the static neighbourhood needn't render twice.
+const reflected = new T.PerspectiveCamera();
+const mirror = new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType});
+const water = mesh(new T.PlaneGeometry(95,54),new T.ShaderMaterial({
+  uniforms:{
+    lakeView:{value:mirror.texture}, reflectionVP:{value:new T.Matrix4()},
+    noiseMap:{value:noise}, time:{value:0}, shore:{value:new T.Vector2(bank,pier)},
+  },
+  vertexShader:`
+    uniform mat4 reflectionVP;
+    varying vec4 projected;
+    varying vec3 world;
+    void main(){
+      vec4 p = modelMatrix * vec4(position,1.);
+      world = p.xyz;
+      projected = reflectionVP * p;
+      gl_Position = projectionMatrix * viewMatrix * p;
+    }`,
+  fragmentShader:`
+    uniform sampler2D lakeView,noiseMap;
+    uniform float time;
+    uniform vec2 shore;
+    varying vec4 projected;
+    varying vec3 world;
+    void main(){
+      vec2 uv = projected.xy/projected.w*.5+.5;
+      vec2 p = world.xz;
+      vec2 flow = vec2(.3,-1.) * time;
+      vec2 n = vec2(texture2D(noiseMap,(p*vec2(2.6,13.)+flow)/256.).r,
+                    texture2D(noiseMap,(p*vec2(5.,32.)-flow*1.9)/256.).r)-.5;
+      vec2 ripple = vec2(n.x*.006+n.y*.003,n.x*.024+n.y*.013);
+      vec3 refl = texture2D(lakeView,uv+ripple).rgb;
+      vec3 eye = normalize(cameraPosition-world);
+      float fresnel = .15+.75*pow(1.-max(0.,eye.y+.12*n.x),3.2);
+      float shallows = smoothstep(0.,1.4,min(p.x-shore.x,p.y-shore.y));
+      vec3 lake = mix(vec3(.034,.066,.042),vec3(.032,.088,.091),shallows);
+      vec3 c = mix(lake,refl,fresnel) * (.63+.37*shallows);
+      gl_FragColor = vec4(c,1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+}),bank+47.5,waterY,pier+27,false);
+water.rotation.x = -Math.PI/2;
+
+// Both GLBs use +X forward with the pivot on the ground. Keep them out of
+// the static sun bake; the contact patch travels with the two wheels.
+const rider = new T.Group(), motor = bike.clone();
+rider.add(motor);
+if (bicycle) rider.add(bicycle);
+rider.traverse(m=>{
+  if (!m.isMesh) return;
+  m.castShadow = false;
+  m.receiveShadow = true;
+  if (m.material.name==='scooter_paint') {
+    m.material = m.material.clone();
+    m.material.color.setHex(0xb33923);
+  }
+});
+const patch = document.createElement('canvas');
+patch.width = 256;
+patch.height = 128;
+const shade = patch.getContext('2d');
+shade.filter = 'blur(15px)';
+shade.fillStyle = '#100b07a8';
+shade.fillRect(30,34,196,60);
+shade.filter = 'blur(5px)';
+shade.fillStyle = '#070504';
+for (const x of [66,190]) shade.fillRect(x-20,53,40,22);
+const shadow = new T.Mesh(new T.PlaneGeometry(2.6,1.3),new T.MeshBasicMaterial({
+  map:new T.CanvasTexture(patch),transparent:true,depthWrite:false,
+}));
+shadow.rotation.x = -Math.PI/2;
+shadow.position.y = .004;
+rider.add(shadow);
+if (!scenic) scene.add(rider);
+const controls = scenic ? null : rideControls(ride,bicycle,recenter=>{
+  if (recenter) horizontal = vertical = 0;
+  orient();
+});
+
+let view = 0, horizontal = 0, vertical = 0, dirty = true;
+const boom = new T.Ray(), hit = new T.Vector3();
+function orient() {
+  const portrait = T.MathUtils.smoothstep(1.68-camera.aspect,0,1.22);
+  if (scenic) {
+    camera.position.set(9.35,1.71,18.8+portrait*12.76);
+    camera.rotation.set(.028-portrait*.052+vertical,.21-portrait*.066-horizontal,0,'YXZ');
+  } else {
+    rider.position.copy(ride.position);
+    rider.position.y += .01;
+    rider.rotation.y = Math.PI/2-ride.yaw;
+    motor.visible = !controls.cycling;
+    if (bicycle) bicycle.visible = controls.cycling;
+    controls.display();
+    const yaw = ride.yaw+horizontal;
+    const offset = .22-.12*portrait;
+    boom.origin.copy(ride.position);
+    boom.origin.y += 1.71;
+    boom.direction.set(-Math.sin(yaw-offset),0,Math.cos(yaw-offset));
+    const approach = (1-portrait)*Math.max(0,Math.cos(yaw))*
+      (1-T.MathUtils.smoothstep(Math.abs(ride.position.z-gateBandZ),0,8));
+    let distance = 4.25-portrait*1.08+approach*1.05;
+    for (const {box} of course.obstacles) {
+      if (boom.intersectBox(box,hit)) distance = Math.min(distance,boom.origin.distanceTo(hit)-.16);
+    }
+    boom.at(Math.max(.16,distance),camera.position);
+    camera.rotation.set(-.112-portrait*.044+approach*.082+vertical,offset*.67-yaw,0,'YXZ');
+  }
+  camera.updateMatrixWorld();
+  dirty = true;
+}
+function resize() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight,false);
+  camera.aspect = innerWidth/innerHeight;
+  camera.fov = scenic ? T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(.79/camera.aspect)),44,84)
+    : T.MathUtils.clamp(T.MathUtils.radToDeg(2*Math.atan(.91/camera.aspect)),54,78);
+  camera.updateProjectionMatrix();
+  mirror.setSize(Math.ceil(canvas.width*.64),Math.ceil(canvas.height*.64));
+  orient();
+}
+let drag;
+canvas.addEventListener('pointerdown',event=>{
+  if (drag) return;
+  canvas.setPointerCapture(event.pointerId);
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY,h:horizontal,v:vertical};
+});
+canvas.addEventListener('pointermove',event=>{
+  if (drag?.id!==event.pointerId) return;
+  const pan = (drag.x-event.clientX)/innerWidth;
+  horizontal = scenic ? T.MathUtils.clamp(drag.h+pan,-.44,.55) : drag.h+pan*4;
+  vertical = T.MathUtils.clamp(drag.v+(event.clientY-drag.y)/innerHeight,-.28,.32);
+  view++;
+  orient();
+});
+canvas.addEventListener('lostpointercapture',event=>{if (drag?.id===event.pointerId) drag=null;});
+canvas.addEventListener('dblclick',()=>{ horizontal=vertical=0; view++; orient(); });
+addEventListener('resize',resize);
+resize();
+
+let reflectionStats;
+const lakeBox = new T.Box3().setFromObject(water);
+const frustum = new T.Frustum(), vp = new T.Matrix4();
+function reflect() {
+  frustum.setFromProjectionMatrix(vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+  water.visible = frustum.intersectsBox(lakeBox);
+  if (!water.visible) {
+    reflectionStats = {calls:0,tris:0};
+    return;
+  }
+  reflected.copy(camera);
+  reflected.position.y = 2*waterY-camera.position.y;
+  reflected.rotation.x *= -1;
+  reflected.updateMatrixWorld();
+  water.material.uniforms.reflectionVP.value.multiplyMatrices(reflected.projectionMatrix,reflected.matrixWorldInverse);
+  water.visible = false;
+  renderer.setRenderTarget(mirror);
+  renderer.render(scene,reflected);
+  reflectionStats = {calls:renderer.info.render.calls,tris:renderer.info.render.triangles};
+  renderer.setRenderTarget(null);
+  water.visible = true;
+}
+window.__stage = 'render';
+renderer.shadowMap.needsUpdate = true;
+let last = -Infinity, previous;
+const verify = params.has('verify');
+function advance(seconds) {
+  if (controls?.advance(seconds)) orient();
+}
+// Verification drives the same inputs with a deterministic clock on software WebGL.
+if (verify) window.__rideTest = {advance,course,ribbon,sidewalks,curb,ties};
+function render(now) {
+  if (!verify && previous!==undefined && !document.hidden) advance(Math.min(.25,(now-previous)*.001));
+  previous = now;
+  if (!dirty && (still || !water.visible || now-last < 1000/30)) return;
+  last = now;
+  water.material.uniforms.time.value = still ? 0 : now*.001;
+  if (!dirty) {
+    renderer.autoClear = false;
+    renderer.render(water,camera);
+    renderer.autoClear = true;
+    window.__metrics.ripple = {calls:renderer.info.render.calls,tris:renderer.info.render.triangles};
+    return;
+  }
+  reflect();
+  renderer.render(scene,camera);
+  dirty = false;
+  window.__metrics = {
+    calls:renderer.info.render.calls, tris:renderer.info.render.triangles,
+    reflection:reflectionStats, view, trees:grove.length, frame:(window.__metrics?.frame ?? 0)+1,
+    camera:camera.position.toArray(),
+    ride:scenic ? null : {
+      vehicle:controls.cycling ? 'bicycle' : 'motorbike', bicycleAvailable:!!bicycle,
+      position:ride.position.toArray(), heading:ride.yaw, distance:ride.distance,
+      speed:ride.speed*3.6, limit:ride.limit, zone:ride.zone?.id ?? null,
+      guided:ride.guided, blocked:ride.blocked, length:course.length,
+    },
+  };
+  if (!window.__ready) {
+    document.querySelector('progress').remove();
+    document.getElementById('hud').hidden = scenic;
+    window.__metrics.submitMs = Math.round(performance.now()-start);
+    window.__stage = 'ready';
+    window.__ready = true;
+  }
+}
+renderer.setAnimationLoop(render);
+</script>
+</body>
+</html>

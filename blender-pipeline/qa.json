@@ -1,0 +1,108 @@
+{
+  "gate": {
+    "vertices": 14161,
+    "triangles": 6632,
+    "materials": 14,
+    "images": 9,
+    "image_bytes": 829799,
+    "textured_materials": 3,
+    "size_xyz_m": [
+      16.4136,
+      5.585,
+      4.72
+    ],
+    "bytes": 1337988,
+    "sha256": "c549ad6243b70c81b373a7fbdccdd4e2625690d8617914dc3b8943d4ac2ec42c"
+  },
+  "house": {
+    "vertices": 24541,
+    "triangles": 10812,
+    "materials": 17,
+    "images": 15,
+    "image_bytes": 1895807,
+    "textured_materials": 7,
+    "size_xyz_m": [
+      8.6477,
+      7.6645,
+      8.7352
+    ],
+    "bytes": 2764496,
+    "sha256": "06bc8b4c707921444ffc79fee45d2fde02b8038e02064142292683444d8301a3"
+  },
+  "masjid": {
+    "vertices": 54977,
+    "triangles": 32568,
+    "materials": 10,
+    "images": 6,
+    "image_bytes": 528208,
+    "textured_materials": 3,
+    "size_xyz_m": [
+      12.261,
+      13.6225,
+      10.295
+    ],
+    "bytes": 2493168,
+    "sha256": "0bb3f0dc82115b4c2f88c3b71c726ff9b1fb9a7606e2bd7fe4d31b403cd733ec"
+  },
+  "warung": {
+    "vertices": 29480,
+    "triangles": 16456,
+    "materials": 20,
+    "images": 9,
+    "image_bytes": 684054,
+    "textured_materials": 4,
+    "size_xyz_m": [
+      4.86,
+      3.6005,
+      4.2588
+    ],
+    "bytes": 1747120,
+    "sha256": "341ca012c5b267c34ddb7f32adfcaf9187d6e5a28ac66f7f3a3f026c1e4fcb19"
+  },
+  "motorbike": {
+    "vertices": 8864,
+    "triangles": 9576,
+    "materials": 11,
+    "images": 3,
+    "image_bytes": 75007,
+    "textured_materials": 1,
+    "size_xyz_m": [
+      1.893,
+      1.283,
+      0.776
+    ],
+    "bytes": 427644,
+    "sha256": "d168ec72cd820aaacdeef968b4b42d8acda29086036e68e6c12815cafee04be2"
+  },
+  "tree": {
+    "vertices": 6170,
+    "triangles": 5346,
+    "materials": 2,
+    "images": 2,
+    "image_bytes": 271183,
+    "textured_materials": 0,
+    "size_xyz_m": [
+      7.9867,
+      7.2398,
+      7.7497
+    ],
+    "bytes": 552848,
+    "sha256": "101afa30ad7a66f50a700ed635d80dca75a2efd41ad6b7c027c8203f392a0057"
+  },
+  "combined": {
+    "vertices": 138203,
+    "triangles": 81390,
+    "materials": 34,
+    "images": 23,
+    "image_bytes": 2543588,
+    "textured_materials": 9,
+    "size_xyz_m": [
+      29.4637,
+      13.6225,
+      20.3403
+    ],
+    "bytes": 7593512,
+    "sha256": "7d4b1979cc144bce2dd98496010660015361aca0ca68f9dd672c80963ec78ea8",
+    "tree_source_sha256": "101afa30ad7a66f50a700ed635d80dca75a2efd41ad6b7c027c8203f392a0057"
+  }
+}

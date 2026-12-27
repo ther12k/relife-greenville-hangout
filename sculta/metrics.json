@@ -1,0 +1,309 @@
+{
+  "sculta_3d": "0.4.7",
+  "runtime": "Node.js v24.14.0 / npm WASM CLI",
+  "coordinate_system": "glTF Y up, front +Z, metres",
+  "assets": {
+    "monument": {
+      "strict_pass": true,
+      "warnings": [],
+      "watertight_parts": 11,
+      "evaluation_ms": 84.16,
+      "wall_seconds": 0.82,
+      "size_xyz_m": [
+        12.1,
+        2.7068,
+        4.6
+      ],
+      "vertices": 5504,
+      "triangles": 2768,
+      "stored_triangles": 2732,
+      "materials": 6,
+      "images": 0,
+      "bytes": 155876,
+      "sha256": "eb2c28d18f5e5a9a08e74792ad918d139502ff435d6addc783153727f762804a",
+      "png": {
+        "size_px": [
+          1020,
+          1020
+        ],
+        "bytes": 109356,
+        "sha256": "03d938f0acc2cc53b165b0ab6121e60c0a5b91d562d51cf04c87cbb1e5ee3941",
+        "rgb_stddev": [
+          62.86,
+          57.64,
+          69.36
+        ]
+      },
+      "blender_v2": {
+        "asset": "monument",
+        "match": "direct",
+        "vertices": 8636,
+        "triangles": 3704,
+        "materials": 8,
+        "images": 6,
+        "image_bytes": 555307,
+        "textured_materials": 2,
+        "size_xyz_m": [
+          12.1,
+          2.7156,
+          4.6
+        ],
+        "bytes": 862292,
+        "sha256": "17d66562b62f341802f1a06571f1536d3a47e798f2bffbecee34ec70bf2d86ec",
+        "png": {
+          "size_px": [
+            1020,
+            680
+          ],
+          "bytes": 579514,
+          "sha256": "1900de25668a5c4bd1d0b6688f4f67ba6b62af8b834f20002619251ebf77a473"
+        }
+      },
+      "example_clearance_from_8m_road_at_10_5m_offset": 0.45
+    },
+    "gate_lakesville": {
+      "strict_pass": true,
+      "warnings": [],
+      "watertight_parts": 8,
+      "evaluation_ms": 74.6,
+      "wall_seconds": 0.95,
+      "size_xyz_m": [
+        12.45,
+        4.44,
+        2.75
+      ],
+      "vertices": 2456,
+      "triangles": 1244,
+      "stored_triangles": 1232,
+      "materials": 5,
+      "images": 0,
+      "bytes": 73084,
+      "sha256": "82a7effe6fa007a98baa87566b9a841020e5010f3593f91585416238bdc93355",
+      "png": {
+        "size_px": [
+          1020,
+          1020
+        ],
+        "bytes": 71299,
+        "sha256": "13531d499a8c061e5a943e2a6e36f59193a9851e9d942fedd5cd284be582953d",
+        "rgb_stddev": [
+          50.32,
+          56.01,
+          61.0
+        ]
+      },
+      "blender_v2": {
+        "asset": "gate_lakesville",
+        "match": "direct",
+        "vertices": 4299,
+        "triangles": 2028,
+        "materials": 7,
+        "images": 9,
+        "image_bytes": 1555205,
+        "textured_materials": 4,
+        "size_xyz_m": [
+          12.45,
+          4.4554,
+          2.75
+        ],
+        "bytes": 1712880,
+        "sha256": "d616fa8528105a28905752b2c167a20c639cf33be888423cae57a89710a1c910",
+        "png": {
+          "size_px": [
+            1020,
+            680
+          ],
+          "bytes": 635157,
+          "sha256": "b49e01a564a8119bb11317746c20a53395cd5520c10890cc09775768545a4fcf"
+        }
+      },
+      "opening_m": {
+        "clear_width": 7.21,
+        "clear_height_over_center_7m": 3.96
+      }
+    },
+    "gate_flowerville": {
+      "strict_pass": true,
+      "warnings": [],
+      "watertight_parts": 8,
+      "evaluation_ms": 73.93,
+      "wall_seconds": 0.97,
+      "size_xyz_m": [
+        10.99,
+        4.68,
+        2.64
+      ],
+      "vertices": 2816,
+      "triangles": 1432,
+      "stored_triangles": 1432,
+      "materials": 6,
+      "images": 0,
+      "bytes": 84024,
+      "sha256": "7f95ee2a312c82cc5d248712844ee756b3ae35d0533d93aa444f5b2c2d0f7e4c",
+      "png": {
+        "size_px": [
+          1020,
+          1020
+        ],
+        "bytes": 79434,
+        "sha256": "fa474e1d87bc8ac8a6878fb8955b2342f7fbc3c6a3bc9b14caf9eeb12c2ce75b",
+        "rgb_stddev": [
+          53.36,
+          54.89,
+          61.9
+        ]
+      },
+      "blender_v2": {
+        "asset": "gate_lakesville",
+        "match": "different cluster gate; type benchmark only",
+        "vertices": 4299,
+        "triangles": 2028,
+        "materials": 7,
+        "images": 9,
+        "image_bytes": 1555205,
+        "textured_materials": 4,
+        "size_xyz_m": [
+          12.45,
+          4.4554,
+          2.75
+        ],
+        "bytes": 1712880,
+        "sha256": "d616fa8528105a28905752b2c167a20c639cf33be888423cae57a89710a1c910",
+        "png": {
+          "size_px": [
+            1020,
+            680
+          ],
+          "bytes": 635157,
+          "sha256": "b49e01a564a8119bb11317746c20a53395cd5520c10890cc09775768545a4fcf"
+        }
+      },
+      "opening_m": {
+        "clear_width": 7.13,
+        "clear_height_over_center_7m": 3.96
+      }
+    },
+    "kampung_row": {
+      "strict_pass": true,
+      "warnings": [],
+      "watertight_parts": 15,
+      "evaluation_ms": 49.39,
+      "wall_seconds": 0.96,
+      "size_xyz_m": [
+        21.0,
+        4.33,
+        14.0
+      ],
+      "vertices": 630,
+      "triangles": 312,
+      "stored_triangles": 304,
+      "materials": 11,
+      "images": 0,
+      "bytes": 30364,
+      "sha256": "8161c741aa0e25355135f68760a0a429c0f80c8b37de8390911e12cc8a7152db",
+      "png": {
+        "size_px": [
+          1020,
+          1020
+        ],
+        "bytes": 88249,
+        "sha256": "b818503570a91390062a8f80e8169cc802c20a89d0db5ee641e54bbd68e7eb74",
+        "rgb_stddev": [
+          61.99,
+          71.56,
+          79.13
+        ]
+      },
+      "blender_v2": {
+        "asset": "house_old",
+        "match": "one older estate house; type benchmark only",
+        "vertices": 4553,
+        "triangles": 2096,
+        "materials": 15,
+        "images": 18,
+        "image_bytes": 3073912,
+        "textured_materials": 8,
+        "size_xyz_m": [
+          7.2354,
+          4.451,
+          9.4459
+        ],
+        "bytes": 3247756,
+        "sha256": "e820a45783b6a34b4fb50962d89cb92aa5bc5a3c49521594554b0e5df9b4f95d",
+        "png": {
+          "size_px": [
+            1020,
+            680
+          ],
+          "bytes": 790568,
+          "sha256": "2b8b6767ae38eb2a16b90295fce515f4b9e178d177f86ee643ba5260bc406377"
+        }
+      },
+      "road_m": {
+        "length": 21.0,
+        "width": 4.0,
+        "open_ends_at_x": [
+          -10.5,
+          10.5
+        ]
+      }
+    },
+    "house_laguna": {
+      "strict_pass": true,
+      "warnings": [],
+      "watertight_parts": 15,
+      "evaluation_ms": 36.96,
+      "wall_seconds": 0.8,
+      "size_xyz_m": [
+        7.02,
+        5.6908,
+        9.23
+      ],
+      "vertices": 432,
+      "triangles": 216,
+      "stored_triangles": 144,
+      "materials": 8,
+      "images": 0,
+      "bytes": 18872,
+      "sha256": "e72fb88d16245fe62a07cdf7e2fefb5661c19178aa996e794b109f7b2da381fa",
+      "png": {
+        "size_px": [
+          1020,
+          1020
+        ],
+        "bytes": 104717,
+        "sha256": "5f6a879595e06b40c93f080ba39456a9ed99bf764e199859ace1260d8426d7b4",
+        "rgb_stddev": [
+          84.75,
+          84.53,
+          93.32
+        ]
+      },
+      "blender_v2": {
+        "asset": "house_laguna",
+        "match": "direct",
+        "vertices": 4088,
+        "triangles": 1796,
+        "materials": 12,
+        "images": 15,
+        "image_bytes": 2012642,
+        "textured_materials": 6,
+        "size_xyz_m": [
+          7.02,
+          5.7077,
+          9.23
+        ],
+        "bytes": 2167140,
+        "sha256": "2ab696714acfb914818459318d8fdd021d532d97f1a9774911294bc26f6315f0",
+        "png": {
+          "size_px": [
+            1020,
+            680
+          ],
+          "bytes": 648998,
+          "sha256": "c2efd31b898c82ffbd81bcdef091466623373d496b478393838048b5f6584a3c"
+        }
+      }
+    }
+  }
+}

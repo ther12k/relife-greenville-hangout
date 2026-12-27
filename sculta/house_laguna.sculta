@@ -1,0 +1,21 @@
+# Laguna-style estate house massing. Metres, Z up, street facing -Y.
+def plaster(p) = p | mat("white_plaster", color=(0.89,0.87,0.80), roughness=0.83)
+def frame(p) = p | mat("charcoal_metal", color=(0.14,0.16,0.15), roughness=0.52, metallic=0.20)
+def glass(p) = p | mat("window_blue", color=(0.08,0.15,0.18), roughness=0.30)
+
+lot = box(7.02,9.23,0.12,z0=0) | move(0,-0.84,0) | mat("lot_edge", color=(0.35,0.34,0.31), roughness=0.94)
+lawn = box(6.90,9.10,0.045,z0=0.105) | move(0,-0.84,0) | mat("grass", color=(0.24,0.37,0.12), roughness=0.93)
+driveway = box(3.22,4.11,0.045,z0=0.14) | move(-1.66,-3.39,0) | mat("drive_concrete", color=(0.59,0.58,0.53), roughness=0.90)
+path = box(1.13,3.80,0.048,z0=0.14) | move(1.07,-3.44,0) | mat("drive_concrete", color=(0.59,0.58,0.53), roughness=0.90)
+
+ground_floor = plaster(box(6.49,4.87,2.68,z0=0.15) | move(0,1.03,0))
+upper_floor = plaster(box(6.47,4.67,2.46,z0=2.83) | move(0,1.20,0))
+main_roof = frame(box(6.82,4.99,0.20) | rot(3.7,0,0) | move(0,1.20,5.43))
+projecting_bay = box(3.36,0.46,2.03,at=(1.08,-1.35,4.19)) | mat("laguna_yellow", color=(0.88,0.56,0.09), roughness=0.78)
+upper_window = glass(box(0.79,0.075,1.51,at=(1.96,-1.61,4.21)))
+accent_frame = frame(box(1.89,0.16,1.75,at=(-1.83,-1.15,4.10)))
+side_window = glass(box(1.44,0.08,1.43,at=(-1.83,-1.24,4.09)))
+lower_window = glass(box(0.90,0.08,1.42,at=(2.12,-1.44,1.63)))
+front_door = box(0.91,0.14,2.17,at=(0.76,-1.42,1.24)) | mat("teak", color=(0.36,0.19,0.105), roughness=0.8)
+carport_roof = frame(box(3.27,3.78,0.115) | rot(3,0,0) | move(-1.66,-2.93,2.78))
+carport_posts = frame(box(0.11,0.11,2.61,z0=0.17,at=[(-3.11,-4.68,0),(-0.21,-4.68,0),(-3.11,-1.30,0),(-0.21,-1.30,0)]))

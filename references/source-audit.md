@@ -1,0 +1,73 @@
+# Chronological source audit
+
+56 public video postings sampled visually, including alternate uploads and edits. Coverage spans June 2016 to December 2026. Each accessed posting was sampled from near the beginning across the duration, with denser passes for the aerial, Lakesville drive, estate drive and other high-value sources. The timestamps below point to material I inspected. Film titles and dates identify postings whose footage may have been shot earlier. No claims depend on audio. The count includes related mosque, resident, sales and infrastructure posts surfaced by the searches.
+
+Discovery combined the project briefs, public web searches for the project name and clusters, YouTube searches for Cileungsi, Lakesville, recent uploads and Masjid Alam Al Barakah, a check of the developer’s public uploads, and the 2017 blog archive. Source durations are rounded to the nearest second. Reposts and footage overlaps are flagged individually.
+
+| Published | Duration | Publisher and reviewed evidence | Source |
+| --- | --- | --- | --- |
+| 2016-06-27 | 04:48 | Relife Property — 157.2s, 2011 retrospective entry and domed mosque image | [Relife Property 2016](https://www.youtube.com/watch?v=_MgOMhSjyUQ) |
+| 2016-08-31 | 16:11 | Relife Property — 83.4s, early mosque and canal aerial / 433.8s, close residential frontage | [Greenville Cileungsi Residence](https://www.youtube.com/watch?v=5FwQPqwnljk) |
+| 2017-04-24 | 00:34 | iyan nurhasni ahya — 21.4s, agent promo showing orange-red roofs and shallow carports | [Perumahan Relife Greenville Cileungsi](https://www.youtube.com/watch?v=QE8AKyOyRpA) |
+| 2017-05-07 | 16:11 | King Ferdinand — 1.0s and 617.4s, matching shots from the 2016 Residence aerial cut | [Relife Greenville Cileungsi Residence](https://www.youtube.com/watch?v=FMK2HWfLCyE) |
+| 2017-08-13 | 02:25 | Tori Octoridi — 50.9s, same cycling sequence as the official Daily Life upload / early public posting of that cut | [Relife Greenville Video](https://rumahmurahdibekasicilengsi.blogspot.com/2017/08/relife-greenville-video.html) |
+| 2017-08-15 | 02:51 | sabi gunahari — 31.7s, sales-overlay aerial / 62.4s, mosque title / overlaps older estate footage | [RELIFE GREENVILLE CILEUNGSI](https://www.youtube.com/watch?v=zeJLHmtlnwI) |
+| 2017-08-28 | 02:26 | Relife Property — 44.7s, frontage / 50.9s, shared street cycling / 63.4s, mosque at dusk | [Relife Greenville Cileungsi – Daily Life](https://www.youtube.com/watch?v=jzM6-oiUzdA) |
+| 2017-12-14 | 01:41 | Relife Property — 37.0s, 360° interior. No exterior survey information | [360° Video Tour - Relife Greenville Cileungsi (Rumah Contoh)](https://www.youtube.com/watch?v=jXVAnqADZzc) |
+| 2017-12-18 | 02:01 | Relife Property — 98.7s, interior screen wall. Official Lakesville model-home film | [Relife Greenville Cileungsi - Rumah Contoh 2 Lantai (Lakes Ville)](https://www.youtube.com/watch?v=DVf8cMbcoHc) |
+| 2018-03-14 | 01:02 | Studio Animasi — 23.0s, rendered homes / 39.5s, rendered facility. Use as concept art only | [Video Promo Perumahan Relife Greenville](https://www.youtube.com/watch?v=Zt0a1URibxg) |
+| 2018-04-26 | 01:10 | TORI Channel — 25.6s, compact Lakesville frontage / 56.4s, paved entry road | [Relife Greenville Cileungsi](https://www.youtube.com/watch?v=pyFRHNXExUw) |
+| 2018-04-26 | 01:05 | TORI Channel — 24.0s, furnished model interior / 52.8s, sales card | [Relife Greenville Cileungsi Rumah dua lantai](https://www.youtube.com/watch?v=Qizp4GRg4so) |
+| 2019-06-21 | 00:59 | Al Barakah RGV TV — 37.6s, scenic montage. No verified estate exterior in the sampled footage | [#Ust.Ahmad Miqdam alhafidz Imam tetap Masjid Al-barakah RGV](https://www.youtube.com/watch?v=Jwg8mMpOxsw) |
+| 2019-07-25 | 01:41 | Adit tami — 18.9s, light-colored house row / 36.9s, carport | [Rumah Murah Nuansa Islami dan Modern di Cileungsi Bogor](https://www.youtube.com/watch?v=iF8wHfTNqCk) |
+| 2019-08-18 | 01:49 | Property Syariah — 20.5s, white entrance beam / 39.9s, court | [Relife Greenville Rumah Murah Nuansa Alami Di Cileungsi Bekasi- Bogor](https://www.youtube.com/watch?v=l0-EkCnrP8A) |
+| 2019-09-10 | 06:15 | Munadi St — 68.8s and 238.4s, Lakesville Independence Day gathering | [Acara 17-08-2019 Perum Relife Greenville RT 06 rw13 Lakesville Setu Cikarageman Bekasi](https://www.youtube.com/watch?v=MSkPuI805wM) |
+| 2019-09-25 | 02:25 | Relife Property — 1.0s, entrance road / 27.0s, interior. Closely overlaps the 2023 developer cut | [GREENVILLE CILEUNGSI BEKASI](https://www.youtube.com/watch?v=yMFmyxDsqBI) |
+| 2020-04-06 | 02:02 | Al Barakah RGV TV — 22.9s, portrait/card montage. No estate road detail | [Kembali ke jalan dakwah (Mengenang Sang Guru)](https://www.youtube.com/watch?v=Lk30VxLtW9U) |
+| 2020-06-29 | 04:50 | BUDY WIJAYA — 53.4s, paved Flowerville street. Visible haze is event-specific fogging | [Fogging Cluster Flowerville, Perumahan Relife Greenville, Bekasi](https://www.youtube.com/watch?v=zTkGpDzqzWQ) |
+| 2020-07-09 | 12:34 | DRIVING AROUND INDONESIA — 240.9s, shade bend / 400.8s, cluster gate / 512.7s, mosque steps | [DRIVING AROUND : Keliling Perumahan Relife Green ville](https://www.youtube.com/watch?v=XVnBFXeoCC4) |
+| 2020-08-13 | 01:52 | juragan rumah — 1.0s, modern facade with inset carport | [Perumahan Relife Greenville cileungsi](https://www.youtube.com/watch?v=yF23VMDTZM4) |
+| 2020-08-18 | 02:00 | juragan rumah — 22.5s, pond-side greenery and open lawn | [Relife Greenville Cileungsi](https://www.youtube.com/watch?v=-BjtBQhcBeI) |
+| 2020-08-26 | 05:01 | juragan rumah — 1.0s, entrance structure / 191.6s, shaded broad paving | [RELIFE GREENVILLE CILEUNGSI GALERY MARKETING ( CLUSTER FLOWERVILLE EXT)](https://www.youtube.com/watch?v=Fya2VlCufGY) |
+| 2020-09-16 | 01:00 | Property. id — 1.0s, rendered site plan / 22.6s, rendered row. Flowerville concept only | [Cluster Flowerville Extention Relife Greenville Cileungsi " Promo 5jt All in )](https://www.youtube.com/watch?v=v1nNMAmvz9k) |
+| 2020-09-16 | 02:01 | Property. id — 22.7s and 98.7s, repost of the official Lakesville model-home cut | [Cluster Lakesville Relife Greenville Cileungsi " Promo 10jt All in "](https://www.youtube.com/watch?v=J-2sOv8XzW4) |
+| 2020-10-11 | 05:49 | Zhibro Channel Creative — 156.3s, road/verge edge / 267.1s, traffic-calming band / 333.7s, planted basin | [Perumahan GREENVILLE – Sektor LAKESVILLE](https://www.youtube.com/watch?v=M-IEWGJious) |
+| 2020-11-21 | 04:15 | MOCH MUFLIH FAMILY — 47.0s, light mosque mass / 208.2s, planted curve | [HUT RELIFE KE 13](https://www.youtube.com/watch?v=x9DkUjk0Dd4) |
+| 2020-12-17 | 03:54 | Al Barakah RGV TV — 1.0s, wet forecourt at night / 43.2s, community food-distribution segment | [Liputan ACT TV (Masjid Alam Al-Barakah Relife Greenville)](https://www.youtube.com/watch?v=C4m5OjiRmJM) |
+| 2020-12-17 | 23:02 | Al Barakah RGV TV — 502.8s, covered food-distribution area. Same event series as ACT TV parts 1 and 3 | [Liputan ACT TV 2 (Masjid Alam Al-Barakah Relife Greenville)](https://www.youtube.com/watch?v=Kw1nqpqyd94) |
+| 2020-12-17 | 13:22 | Al Barakah RGV TV — 146.4s, trees and paved ACT setup. Same event series as parts 1 and 2 | [Liputan ACT TV 3 (Masjid Alam Al-Barakah Relife Greenville)](https://www.youtube.com/watch?v=LK8dRbt0W4Q) |
+| 2021-03-02 | 02:24 | DEWARUMAH — 26.8s, lake/playground aerial / later footage follows toll construction | [PROGRESS TOL GATE CIMACI (BURANGKENG) - Relife Greenville Cileungsi Bekasi](https://www.youtube.com/watch?v=8S5JfWIyzE4) |
+| 2021-06-28 | 11:50 | Nur Al Latif — 258.4s, outdoor stair / 451.5s, mosque wall | [Kreatif // Profil Masjid Alam Albarakah RGV](https://www.youtube.com/watch?v=5lQaF3jYATA) |
+| 2021-07-06 | 25:56 | Properti Hunter — 1.0s, white fins and Lakesville sign / later material is mainly interiors and discussion | [RUMAH 2 LANTAI HARGA 600 JUTAAN – RELIFE GREENVILLE CILEUNGSI](https://www.youtube.com/watch?v=UU34frjRlZM) |
+| 2021-08-12 | 02:01 | TORI Channel — 22.7s and 98.7s, agent overlay on the Lakesville model-home cut | [Relife greenville cileungsi](https://www.youtube.com/watch?v=KA0unwUsOT4) |
+| 2022-04-21 | 01:26 | Umat Pertengahan — 16.3s, plaza with red parasols / 31.6s, prayer hall | [Masjid Alam Al-Barakah Perum Relife Greenville Setu Bekasi](https://www.youtube.com/watch?v=A9yWxWPbDb0) |
+| 2022-06-21 | 11:12 | ALAM AL-BARAKAH RGV TV — 122.9s, hall gathering / 244.8s, mosque interior | [Sharing Of Hijrah Bersama Edwin & Jhody "Super Bejo" // Masjid Alam Al Barakah RGV](https://www.youtube.com/watch?v=ZNrgL_73UA0) |
+| 2022-06-24 | 00:47 | ALAM AL-BARAKAH RGV TV — 25.7s, Café Kopi Alam Al-Barakah pendant lights and windows | [YUK KE  MASJID ALAM AL - BARAKAH SAMBIL KONGKOW DI CAFE](https://www.youtube.com/watch?v=GKI5F8rmYew) |
+| 2022-07-17 | 15:14 | Gumanti TV — 1.0s, exterior tree canopy and dome / 166.8s, indoor gathering | [Santunan Yatim Dhuafa untuk Keberkahan di Masjid Alam Al-Bakarah](https://www.youtube.com/watch?v=j_2U-u4nnp4) |
+| 2022-08-07 | 03:52 | ALAM AL-BARAKAH RGV TV — 42.8s, mosque arch detail / 84.7s, event seating | [Acara Anak Yatim – Lebaran Anak Yatim 2022 – Masjid Alam Al Barakah](https://www.youtube.com/watch?v=CyvWxMDXeb0) |
+| 2022-08-24 | 23:04 | Wawan RUQYAH — 252.2s, residential interior event / no roadway evidence | [RUQYAH RUMAH Perum RELIFE GREENVILLE CILEUNGSI SETU BEKASI](https://www.youtube.com/watch?v=rsc3tH7hu2E) |
+| 2022-09-29 | 04:42 | ALAM AL-BARAKAH RGV TV — 51.9s, children gathering in the prayer hall | [Santunan Anak Yatim : Zakat Masjid Alam Al Barakah](https://www.youtube.com/watch?v=r3L3iPxwalU) |
+| 2023-01-19 | 15:30 | ALAM AL-BARAKAH RGV TV — 591.2s, camp gathering. Sampled outdoor event frames give no estate road evidence | [Camping Keluarga Ceria – Masjid Alam Al Barakah – Mukhoyyam 2023](https://www.youtube.com/watch?v=F4RzoLPtW_c) |
+| 2023-01-22 | 07:27 | ALAM AL-BARAKAH RGV TV — 284.4s, mosque hall event | [Santunan Yatim Duafa – Edukasi & Penyaluran – Masjid Alam Al Barakah – 230123](https://www.youtube.com/watch?v=-YqvtumYRu8) |
+| 2023-04-02 | 08:20 | ALAM AL-BARAKAH RGV TV — 91.6s, indoor lecture / no road detail | [Ceramah Singkat – Surga Adalah Tempat Asal Kita – Ustadz M  Abduh](https://www.youtube.com/watch?v=YuC43OhWefg) |
+| 2023-04-02 | 08:19 | Cari Rumah Bareng Rico — 91.3s, shaded verge / 181.6s, speed hump / 407.3s, developing frontage | [600 JUTAAN RUMAH 2 LANTAI KONSEP INDUSTRIAL – RELIEF GREENVILLE CILEUNGSI](https://www.youtube.com/watch?v=oYCLojG1WEg) |
+| 2023-06-01 | 07:44 | Orang HRD — 85.0s, shaded paved street / 169.0s, gate marker | [RELIFE GREENVILLE CILEUNGSI - The Kardhy's Family Home](https://www.youtube.com/watch?v=j8kBEAuYogQ) |
+| 2023-10-29 | 00:15 | Relife Property — 1.0s and 11.7s, animated property sales card with a fixed facade image | [RUMAH MURAH TANPA DP DI CILEUNGSI🔥 #carirumahmurah #rumahmurahcileungsi #relifegreenvillecileungsi](https://www.youtube.com/watch?v=_0zYJ4NLbcw) |
+| 2023-11-06 | 02:25 | Relife Property — 1.0s, entrance road / 19.7s, facade/carport / interior material overlaps earlier model-home footage | [RELIFE GREENVILLE CILEUNGSI](https://www.youtube.com/watch?v=diD_ZBDY15M) |
+| 2024-06-19 | 01:27 | Nuraini Agent Sunnah Life — 1.0s, approach with estate lettering / 31.9s, model courtyard | [SLP 1415 🏡Dijual Cepat Rumah Di Relife Greenville Cileungsi](https://www.youtube.com/watch?v=NOZu6HyXbQM) |
+| 2024-07-01 | 10:14 | Gindi — 112.2s, park trees / 501.6s, sunset through foliage | [#vlog Bermain di Taman Relife Greenville](https://www.youtube.com/watch?v=idsIvqBWLkI) |
+| 2024-09-13 | 00:33 | Samde Property — 1.0s, single-storey frontage / 6.7s, interior | [Rumah 1Lt, Hdp Timur. Relife Greenville Cileungsi #rumahdicileungsi #rumahdisetu](https://www.youtube.com/watch?v=XuOUmJ9ctuk) |
+| 2026-02-11 | 04:08 | MAJLIS CREATIVITY — 45.6s, vehicles under trees / 201.9s, bike parking at event | [Masjid Alam Al-Barakah – Perum. Relife Greenville, Setu – Bekasi – Majlis Tafsir Jalalain](https://www.youtube.com/watch?v=Mnq1A8tQYgQ) |
+| 2026-03-09 | 15:18 | Orang HRD — 1.0s, damp avenue / 40.0s, orphanage signage. Community footage, no current mosque roof confirmation | [TAMARA 5 Ramadan community event](https://www.youtube.com/watch?v=P65bZ-PyjzY) |
+| 2026-09-17 | 00:46 | Relife Greenville — 20.1s, estate monument / 25.8s, lit dusk facade / 35.4s, pavers and modern houses | [Kaspia reel](https://www.instagram.com/reel/DdXwu24zz4f/) |
+| 2026-12-01 | 01:54 | Lakesville Cileungsi — 1.0s and 102.7s, matching scenes from the Instagram Laguna reel | [Laguna rainy-day tour](https://www.facebook.com/reel/3761706533978229/) |
+| 2026-12-01 | 01:54 | Relife Greenville Cileungsi — 1.0s, wet pavers / 25.3s, model facade / 103.1s, estate entrance | [Laguna rainy-day tour](https://www.instagram.com/reel/DgZ0sT1Swdf/) |
+
+## Partial access and exclusions
+
+- The four-and-a-half-hour SMPIT broadcast was only partly accessible. I sampled the opening through 15:00 and saw the same indoor event stage setup in those frames. It adds no track geometry evidence. [Parade Tasmi’ Jilid Ke 6](https://www.youtube.com/watch?v=gSuHWpURYv0)
+- The December 2026 Threads post supplied a caption and a playable-video poster showing exposed roof work. I inspected the poster. The clip itself and the completed roof were unverified. The post does not establish that the work is on the archival domed building. [Masjid Al-Barakah construction on Threads](https://www.threads.com/@rahmasaripa/post/Dgy7q0elM3M)
+- The December Clover and dusk promotions were returned as image posts. The December Lakesville carousel yielded no video formats. These posts do not count toward the video total. [Clover post](https://www.instagram.com/p/Dg7Gj21zt2y/) · [Dusk promotion](https://www.instagram.com/p/DhFGAPiTVFL/) · [Lakesville carousel](https://www.instagram.com/p/DgzsOQYI6_C/)
+- One exterior review required a signed-in age check. Two other agent uploads were unavailable. [Two-storey exterior review](https://www.youtube.com/watch?v=zgHLScvcicg) · [Kaspia tour](https://www.youtube.com/watch?v=2JFl3gYzUoQ) · [Kaspia build progress](https://www.youtube.com/watch?v=wGXInYd4uXY)
+- The player did not supply content for these related mosque/community results. [Al-Barakah profile](https://www.youtube.com/watch?v=sacPmYWARu8) · [Imam clip](https://www.youtube.com/watch?v=IdSagaVAChQ) · [Ambulance benefit](https://www.youtube.com/watch?v=wPhS6lmvCJc) · [Qur’an class](https://www.youtube.com/watch?v=P5lTFsrgqQI)
+- Darul Istiqamah is the Maros development and was excluded from Cileungsi design evidence. [Maros video listed in the original references](https://www.youtube.com/watch?v=9s36WhjZdYw) · [Developer’s Maros feature](https://www.youtube.com/watch?v=U61OWLtYIOI)
